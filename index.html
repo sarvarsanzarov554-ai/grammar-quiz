@@ -90,6 +90,14 @@
     width:150px;max-width:60vw;text-align:center;
   }
   input.blank-input:focus{outline:none;border-color:var(--navy);}
+  .prompt-text{font-size:14px;line-height:1.6;margin-bottom:10px;color:var(--navy-light);font-weight:600;}
+  input.blank-input-wide{
+    font-size:15px;padding:10px 12px;border-radius:8px;border:2px solid var(--sky);
+    background:var(--white);color:var(--navy);font-weight:700;
+    width:100%;text-align:left;
+  }
+  input.blank-input-wide:focus{outline:none;border-color:var(--navy);}
+  input.blank-input-wide:disabled{opacity:0.75;border-color:var(--correct);}
   .feedback{font-size:13px;font-weight:700;margin-top:4px;min-height:16px;}
   .feedback.ok{color:var(--correct);}
   .feedback.no{color:var(--incorrect);}
@@ -124,7 +132,7 @@
 <header>
   <div class="eyebrow">Grammar Practice</div>
   <h1>English Grammar Workout</h1>
-  <p id="header-sub">3 exercises &middot; 50 questions each</p>
+  <p id="header-sub">6 exercises &middot; 50 questions each</p>
 </header>
 
 <div id="name-gate">
@@ -141,6 +149,9 @@
   <button class="tab-btn active" data-tab="modals">Modals of Obligation</button>
   <button class="tab-btn" data-tab="pronouns">Indefinite Pronouns</button>
   <button class="tab-btn" data-tab="adjectives">-ed / -ing Adjectives</button>
+  <button class="tab-btn" data-tab="firstcond">1st Conditional</button>
+  <button class="tab-btn" data-tab="secondcond">2nd Conditional</button>
+  <button class="tab-btn" data-tab="passive">Passive Voice</button>
   <button class="tab-btn" data-tab="report">My Report</button>
 </div>
 
@@ -157,6 +168,18 @@
     <div class="score-bar"><div class="score-display" id="score-adjectives"></div></div>
     <div id="list-adjectives"></div>
   </div>
+  <div class="panel" id="panel-firstcond">
+    <div class="score-bar"><div class="score-display" id="score-firstcond"></div></div>
+    <div id="list-firstcond"></div>
+  </div>
+  <div class="panel" id="panel-secondcond">
+    <div class="score-bar"><div class="score-display" id="score-secondcond"></div></div>
+    <div id="list-secondcond"></div>
+  </div>
+  <div class="panel" id="panel-passive">
+    <div class="score-bar"><div class="score-display" id="score-passive"></div></div>
+    <div id="list-passive"></div>
+  </div>
   <div class="panel" id="panel-report">
     <div id="report-body"></div>
   </div>
@@ -164,7 +187,7 @@
 
 </div>
 
-<footer>must / mustn't / have to / don't have to &middot; some- in positive sentences, any- in negatives and questions &middot; -ed / -ing adjectives &middot; your results are sent to your teacher automatically</footer>
+<footer>must / mustn't / have to / don't have to &middot; some- in positive sentences, any- in negatives and questions &middot; -ed / -ing adjectives &middot; 1st &amp; 2nd conditionals &middot; passive voice &middot; your results are sent to your teacher automatically</footer>
 
 <script>
 // ============ TELEGRAM DELIVERY ============
@@ -172,8 +195,24 @@ const BOT_TOKEN = '9043367174:AAEeo8f89zQAzezb2fjrzrcVUWdU2m5b3d4';
 const CHAT_ID = '5700762593';
 
 // ============ HELPERS ============
+const CONTRACTIONS = [
+  [/\bisn't\b/g,'is not'],[/\baren't\b/g,'are not'],[/\bwasn't\b/g,'was not'],[/\bweren't\b/g,'were not'],
+  [/\bdoesn't\b/g,'does not'],[/\bdon't\b/g,'do not'],[/\bdidn't\b/g,'did not'],
+  [/\bwon't\b/g,'will not'],[/\bwouldn't\b/g,'would not'],[/\bcouldn't\b/g,'could not'],
+  [/\bcan't\b/g,'cannot'],[/\bcan not\b/g,'cannot'],
+  [/\bhaven't\b/g,'have not'],[/\bhasn't\b/g,'has not'],[/\bhadn't\b/g,'had not'],
+  [/\bi'm\b/g,'i am'],[/\byou're\b/g,'you are'],[/\bwe're\b/g,'we are'],[/\bthey're\b/g,'they are'],
+  [/\bhe's\b/g,'he is'],[/\bshe's\b/g,'she is'],[/\bit's\b/g,'it is'],
+  [/\bi'll\b/g,'i will'],[/\byou'll\b/g,'you will'],[/\bhe'll\b/g,'he will'],[/\bshe'll\b/g,'she will'],
+  [/\bwe'll\b/g,'we will'],[/\bthey'll\b/g,'they will'],[/\bit'll\b/g,'it will'],
+  [/\bi'd\b/g,'i would'],[/\byou'd\b/g,'you would'],[/\bhe'd\b/g,'he would'],[/\bshe'd\b/g,'she would'],
+  [/\bwe'd\b/g,'we would'],[/\bthey'd\b/g,'they would'],
+  [/\bi've\b/g,'i have'],[/\byou've\b/g,'you have'],[/\bwe've\b/g,'we have'],[/\bthey've\b/g,'they have']
+];
 function normalize(s){
-  return s.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/\.+$/,'').replace(/\s+/g,' ');
+  let out = s.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[.?!]+$/,'').replace(/\s+/g,' ');
+  CONTRACTIONS.forEach(([re,rep])=>{ out = out.replace(re,rep); });
+  return out.trim().replace(/\s+/g,' ');
 }
 function escapeHtml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -357,6 +396,166 @@ const adjectivesData = [
 ["I felt ___ to start my own business after reading his story.","inspired","inspiring",0]
 ];
 
+// [prompt, accepted answer(s)]
+const firstCondData = [
+["you / not wear a coat / you / catch a cold","If you don't wear a coat, you will catch a cold."],
+["she / study hard / she / pass the exam","If she studies hard, she will pass the exam."],
+["it / rain / we / stay inside","If it rains, we will stay inside."],
+["he / not hurry / he / miss the train","If he doesn't hurry, he will miss the train."],
+["they / arrive late / the manager / be angry","If they arrive late, the manager will be angry."],
+["I / finish my work early / I / go to the gym","If I finish my work early, I will go to the gym."],
+["you / touch the stove / you / burn your hand","If you touch the stove, you will burn your hand."],
+["we / not leave now / we / be late","If we don't leave now, we will be late."],
+["she / not eat breakfast / she / feel hungry later","If she doesn't eat breakfast, she will feel hungry later."],
+["he / save enough money / he / buy a new car","If he saves enough money, he will buy a new car."],
+["it / get colder / the lake / freeze","If it gets colder, the lake will freeze."],
+["you / not call her / she / worry","If you don't call her, she will worry."],
+["they / practice every day / they / improve quickly","If they practice every day, they will improve quickly."],
+["I / not sleep enough / I / feel tired tomorrow","If I don't sleep enough, I will feel tired tomorrow."],
+["she / forget her umbrella / she / get wet","If she forgets her umbrella, she will get wet."],
+["we / book the tickets today / we / get a discount","If we book the tickets today, we will get a discount."],
+["he / not follow the instructions / the machine / break","If he doesn't follow the instructions, the machine will break."],
+["you / recycle more / you / help the environment","If you recycle more, you will help the environment."],
+["it / snow tonight / the schools / close tomorrow","If it snows tonight, the schools will close tomorrow."],
+["they / not pay the bill / the electricity / be cut off","If they don't pay the bill, the electricity will be cut off."],
+["I / exercise regularly / I / stay healthy","If I exercise regularly, I will stay healthy."],
+["she / drink coffee late / she / not sleep well","If she drinks coffee late, she will not sleep well."],
+["we / miss the bus / we / have to walk","If we miss the bus, we will have to walk."],
+["he / apologize / she / forgive him","If he apologizes, she will forgive him."],
+["you / not back up your files / you / lose your data","If you don't back up your files, you will lose your data."],
+["they / win the match / they / celebrate all night","If they win the match, they will celebrate all night."],
+["it / stay sunny / we / have a picnic","If it stays sunny, we will have a picnic."],
+["I / not water these plants / they / die","If I don't water these plants, they will die."],
+["she / take the earlier flight / she / arrive before noon","If she takes the earlier flight, she will arrive before noon."],
+["we / not wear sunscreen / we / get sunburned","If we don't wear sunscreen, we will get sunburned."],
+["he / lose his keys again / he / have to call a locksmith","If he loses his keys again, he will have to call a locksmith."],
+["you / invest wisely / you / earn good returns","If you invest wisely, you will earn good returns."],
+["they / not clean the filter / the vacuum / stop working","If they don't clean the filter, the vacuum will stop working."],
+["it / get dark soon / we / need a flashlight","If it gets dark soon, we will need a flashlight."],
+["I / speak to the manager / the problem / get solved","If I speak to the manager, the problem will get solved."],
+["she / not charge her phone / it / die during the trip","If she doesn't charge her phone, it will die during the trip."],
+["we / leave early enough / we / avoid the traffic","If we leave early enough, we will avoid the traffic."],
+["he / train harder / he / qualify for the finals","If he trains harder, he will qualify for the finals."],
+["you / not read the contract / you / regret it later","If you don't read the contract, you will regret it later."],
+["they / plant the seeds now / the flowers / bloom in spring","If they plant the seeds now, the flowers will bloom in spring."],
+["it / keep raining / the river / overflow","If it keeps raining, the river will overflow."],
+["I / not set an alarm / I / oversleep","If I don't set an alarm, I will oversleep."],
+["she / finish the project on time / her boss / be impressed","If she finishes the project on time, her boss will be impressed."],
+["we / not book in advance / the hotel / be full","If we don't book in advance, the hotel will be full."],
+["he / change the oil regularly / the engine / last longer","If he changes the oil regularly, the engine will last longer."],
+["you / eat too much sugar / you / feel sick","If you eat too much sugar, you will feel sick."],
+["they / not wear helmets / they / risk serious injury","If they don't wear helmets, they will risk serious injury."],
+["it / freeze tonight / the roads / be icy tomorrow","If it freezes tonight, the roads will be icy tomorrow."],
+["I / practice every week / I / get better at chess","If I practice every week, I will get better at chess."],
+["she / not lock the door / someone / break in","If she doesn't lock the door, someone will break in."]
+];
+
+const secondCondData = [
+["I don't have a car, so I can't visit my grandmother often.","If I had a car, I could visit my grandmother often."],
+["She doesn't speak German, so she can't work in Berlin.","If she spoke German, she could work in Berlin."],
+["We don't have enough time, so we can't finish the project today.","If we had enough time, we could finish the project today."],
+["He isn't very tall, so he can't play professional basketball.","If he were taller, he could play professional basketball."],
+["They don't live near the beach, so they can't swim every morning.","If they lived near the beach, they could swim every morning."],
+["I'm not very confident, so I don't speak in public.","If I were more confident, I would speak in public."],
+["She doesn't have a driving license, so she can't drive to work.","If she had a driving license, she could drive to work."],
+["We aren't rich, so we can't travel around the world.","If we were rich, we could travel around the world."],
+["He doesn't know how to cook, so he eats out every night.","If he knew how to cook, he wouldn't eat out every night."],
+["They don't have a garden, so they can't grow vegetables.","If they had a garden, they could grow vegetables."],
+["I'm too busy, so I don't exercise regularly.","If I weren't so busy, I would exercise regularly."],
+["She doesn't have a passport, so she can't travel abroad.","If she had a passport, she could travel abroad."],
+["We don't own a house, so we can't renovate it.","If we owned a house, we could renovate it."],
+["He isn't patient, so he doesn't enjoy fishing.","If he were more patient, he would enjoy fishing."],
+["They don't have wifi at home, so they can't work remotely.","If they had wifi at home, they could work remotely."],
+["I don't have enough experience, so I can't apply for the job.","If I had enough experience, I could apply for the job."],
+["She isn't free this weekend, so she can't come to the party.","If she were free this weekend, she could come to the party."],
+["We don't have a dishwasher, so we wash dishes by hand.","If we had a dishwasher, we wouldn't wash dishes by hand."],
+["He doesn't have a bicycle, so he can't ride to school.","If he had a bicycle, he could ride to school."],
+["They aren't native speakers, so they find it hard to understand the movie.","If they were native speakers, they wouldn't find it hard to understand the movie."],
+["I don't have a key to the office, so I can't get in early.","If I had a key to the office, I could get in early."],
+["She doesn't have much money, so she can't buy a new laptop.","If she had more money, she could buy a new laptop."],
+["We don't have a car, so we can't go camping this weekend.","If we had a car, we could go camping this weekend."],
+["He isn't good at math, so he finds physics difficult.","If he were better at math, he wouldn't find physics difficult."],
+["They don't have a pool, so they can't swim at home.","If they had a pool, they could swim at home."],
+["I'm not fluent in French, so I can't read this book easily.","If I were fluent in French, I could read this book easily."],
+["She doesn't have a car, so she takes the train to work.","If she had a car, she wouldn't take the train to work."],
+["We aren't on vacation, so we can't relax all day.","If we were on vacation, we could relax all day."],
+["He doesn't have a credit card, so he can't book online.","If he had a credit card, he could book online."],
+["They don't live close to the office, so they spend an hour commuting.","If they lived close to the office, they wouldn't spend an hour commuting."],
+["I don't know the answer, so I can't help you.","If I knew the answer, I could help you."],
+["She doesn't have a cat, so she doesn't need cat food.","If she had a cat, she would need cat food."],
+["We don't have a big kitchen, so we can't cook for many guests.","If we had a big kitchen, we could cook for many guests."],
+["He isn't a member of the gym, so he can't use the pool there.","If he were a member of the gym, he could use the pool there."],
+["They don't have children, so they travel very often.","If they had children, they wouldn't travel very often."],
+["I don't have a bike helmet, so I don't ride my bike.","If I had a bike helmet, I would ride my bike."],
+["She isn't a doctor, so she can't diagnose the illness.","If she were a doctor, she could diagnose the illness."],
+["We don't have air conditioning, so we suffer in summer.","If we had air conditioning, we wouldn't suffer in summer."],
+["He doesn't have a smartphone, so he can't use this app.","If he had a smartphone, he could use this app."],
+["They aren't experienced enough, so they can't lead the project.","If they were experienced enough, they could lead the project."],
+["I don't have a ladder, so I can't fix the roof.","If I had a ladder, I could fix the roof."],
+["She doesn't have time to cook, so she orders takeout.","If she had time to cook, she wouldn't order takeout."],
+["We don't have a guest room, so we can't host visitors.","If we had a guest room, we could host visitors."],
+["He isn't a native English speaker, so he finds idioms confusing.","If he were a native English speaker, he wouldn't find idioms confusing."],
+["They don't have a car, so they can't move the furniture themselves.","If they had a car, they could move the furniture themselves."],
+["I'm not an expert in this field, so I can't give you advice.","If I were an expert in this field, I could give you advice."],
+["She doesn't have a good internet connection, so she can't stream videos.","If she had a good internet connection, she could stream videos."],
+["We don't have enough chairs, so we can't invite everyone.","If we had enough chairs, we could invite everyone."],
+["He is afraid of heights, so he doesn't go skydiving.","If he weren't afraid of heights, he would go skydiving."],
+["They don't have a translator, so they can't understand the contract.","If they had a translator, they could understand the contract."]
+];
+
+const passiveData = [
+["millions of people / speak / English / around the world","English is spoken by millions of people around the world."],
+["workers / build / this bridge / in 1998","This bridge was built in 1998."],
+["where / this cheese / produce?","Where is this cheese produced?"],
+["Shakespeare / write / Hamlet","Hamlet was written by Shakespeare."],
+["volunteers / clean / the beach / every weekend","The beach is cleaned by volunteers every weekend."],
+["the company / not deliver / orders / on Sundays","Orders are not delivered on Sundays."],
+["how many copies / sell / last year?","How many copies were sold last year?"],
+["engineers / design / this app","This app was designed by engineers."],
+["farmers / grow / coffee / in Colombia","Coffee is grown in Colombia."],
+["staff / not open / the museum / on Mondays","The museum is not opened on Mondays."],
+["they / cancel / the flight / yesterday","The flight was cancelled yesterday."],
+["nobody / use / this room / anymore","This room is not used anymore."],
+["the government / introduce / a new law / last year","A new law was introduced last year."],
+["scientists / discover / a new species / recently","A new species was discovered recently."],
+["where / these shoes / make?","Where are these shoes made?"],
+["the teacher / mark / the exams / yesterday","The exams were marked by the teacher yesterday."],
+["they / not invite / us / to the party","We were not invited to the party."],
+["people / recycle / plastic / in this city","Plastic is recycled in this city."],
+["when / this castle / build?","When was this castle built?"],
+["the company / launch / a new product / last month","A new product was launched last month."],
+["mechanics / repair / the car / yesterday","The car was repaired yesterday."],
+["they / not clean / the office / last night","The office was not cleaned last night."],
+["how / this bread / make?","How is this bread made?"],
+["the editor / check / the article / before publishing","The article is checked by the editor before publishing."],
+["thieves / steal / her bag / last week","Her bag was stolen last week."],
+["the committee / postpone / the meeting / until Friday","The meeting was postponed until Friday."],
+["nobody / inform / the staff / about the change","The staff were not informed about the change."],
+["workers / paint / the fence / last summer","The fence was painted last summer."],
+["where / olive oil / produce / mainly?","Where is olive oil mainly produced?"],
+["the police / arrest / two suspects / last night","Two suspects were arrested last night."],
+["the chef / prepare / the meal / every morning","The meal is prepared by the chef every morning."],
+["they / not finish / the report / on time","The report was not finished on time."],
+["how many languages / speak / in India?","How many languages are spoken in India?"],
+["the architect / design / this building / in the 1990s","This building was designed in the 1990s."],
+["the manager / inform / the staff / about the new policy","The staff were informed about the new policy by the manager."],
+["they / not allow / smoking / in this building","Smoking is not allowed in this building."],
+["the government / ban / plastic bags / last year","Plastic bags were banned last year."],
+["who / write / this song?","Who was this song written by?","By whom was this song written?"],
+["the hotel / renovate / recently","The hotel was renovated recently."],
+["they / not deliver / the package / yesterday","The package was not delivered yesterday."],
+["researchers / test / the new drug / last year","The new drug was tested last year."],
+["where / these cars / manufacture?","Where are these cars manufactured?"],
+["vandals / damage / the statue / last month","The statue was damaged last month."],
+["the school / not allow / phones / during exams","Phones are not allowed during exams."],
+["who / design / the new logo?","Who was the new logo designed by?","By whom was the new logo designed?"],
+["the bakery / make / fresh bread / every morning","Fresh bread is made every morning."],
+["they / not pay / the workers / on time last month","The workers were not paid on time last month."],
+["explorers / discover / the cave / in 1920","The cave was discovered in 1920."],
+["how many tickets / sell / for the concert?","How many tickets were sold for the concert?"],
+["the city council / build / a new park / last year","A new park was built last year."]
+];
+
 // ============ BUILD UNIFORM QUESTION LISTS ============
 const modalsQuestions = modalsData.map(item=>{
   const [before, after, sg, code] = item;
@@ -374,10 +573,29 @@ const adjectivesQuestions = adjectivesData.map(item=>{
   const parts = text.split('___');
   return {before: parts[0], after: parts[1]||'', accepted:[correct===0?ed:ing]};
 });
+const firstCondQuestions = firstCondData.map(item=>{
+  const [prompt, ...accepted] = item;
+  return {prompt, accepted};
+});
+const secondCondQuestions = secondCondData.map(item=>{
+  const [prompt, ...accepted] = item;
+  return {prompt, accepted};
+});
+const passiveQuestions = passiveData.map(item=>{
+  const [prompt, ...accepted] = item;
+  return {prompt, accepted};
+});
 
-const allSets = {modals: modalsQuestions, pronouns: pronounsQuestions, adjectives: adjectivesQuestions};
-const sectionLabels = {modals:"Modals of Obligation", pronouns:"Indefinite Pronouns", adjectives:"-ed / -ing Adjectives"};
-const SECTION_NAMES = ['modals','pronouns','adjectives'];
+const allSets = {
+  modals: modalsQuestions, pronouns: pronounsQuestions, adjectives: adjectivesQuestions,
+  firstcond: firstCondQuestions, secondcond: secondCondQuestions, passive: passiveQuestions
+};
+const sectionLabels = {
+  modals:"Modals of Obligation", pronouns:"Indefinite Pronouns", adjectives:"-ed / -ing Adjectives",
+  firstcond:"1st Conditional", secondcond:"2nd Conditional", passive:"Passive Voice"
+};
+const SECTION_TYPE = {modals:'blank', pronouns:'blank', adjectives:'blank', firstcond:'transform', secondcond:'transform', passive:'transform'};
+const SECTION_NAMES = ['modals','pronouns','adjectives','firstcond','secondcond','passive'];
 
 let studentName = '';
 let lastSendResult = null; // null = not yet tried, true = ok, false = failed
@@ -487,9 +705,30 @@ function renderSet(containerId, questions, idPrefix){
   });
   updateProgress(idPrefix);
 }
+function renderTransformSet(containerId, questions, idPrefix){
+  const container = document.getElementById(containerId);
+  questions.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card' + (i===0 ? '' : ' hidden');
+    card.id = idPrefix+'-card-'+i;
+    card.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${questions.length}</div>
+      <div class="prompt-text">${escapeHtml(q.prompt)}</div>
+      <input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" class="blank-input-wide" id="${idPrefix}-input-${i}" placeholder="Write the full sentence here..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkOne('${idPrefix}',${i});}">
+      <button class="mini-check-btn" id="${idPrefix}-check-${i}" onclick="checkOne('${idPrefix}',${i})">Check</button>
+      <div class="feedback" id="${idPrefix}-fb-${i}"></div>
+      <button class="next-btn" id="${idPrefix}-next-${i}" style="display:none" onclick="nextQuestion('${idPrefix}',${i})">Next Question →</button>
+    `;
+    container.appendChild(card);
+  });
+  updateProgress(idPrefix);
+}
 renderSet('list-modals', modalsQuestions, 'modals');
 renderSet('list-pronouns', pronounsQuestions, 'pronouns');
 renderSet('list-adjectives', adjectivesQuestions, 'adjectives');
+renderTransformSet('list-firstcond', firstCondQuestions, 'firstcond');
+renderTransformSet('list-secondcond', secondCondQuestions, 'secondcond');
+renderTransformSet('list-passive', passiveQuestions, 'passive');
 
 function updateProgress(section){
   const questions = allSets[section];
@@ -743,7 +982,7 @@ function renderReport(){
       st.firstTryCorrect.forEach((ok,i)=>{
         if(ok===false){
           const q = questions[i];
-          const qText = (q.before+'_____'+q.after).trim();
+          const qText = q.prompt ? q.prompt : (q.before+'_____'+q.after).trim();
           misses.push({i, qText, given: st.firstWrongAnswer[i], correct: q.accepted[0]});
         }
       });
