@@ -132,7 +132,7 @@
 <header>
   <div class="eyebrow">Grammar Practice</div>
   <h1>English Grammar Workout</h1>
-  <p id="header-sub">6 exercises &middot; 50 questions each</p>
+  <p id="header-sub">6 exercises &middot; 25 questions each</p>
 </header>
 
 <div id="name-gate">
@@ -557,31 +557,31 @@ const passiveData = [
 ];
 
 // ============ BUILD UNIFORM QUESTION LISTS ============
-const modalsQuestions = modalsData.map(item=>{
+const modalsQuestions = modalsData.slice(0,25).map(item=>{
   const [before, after, sg, code] = item;
   const accepted = modalAccepted(sg, code);
   return {before: before+' ', after: ' '+after, accepted};
 });
-const pronounsQuestions = pronounsData.map(item=>{
+const pronounsQuestions = pronounsData.slice(0,25).map(item=>{
   const [text, prefix, type] = item;
   const parts = text.split('___');
   const accepted = pronounAccepted(prefix, type);
   return {before: parts[0], after: parts[1]||'', accepted};
 });
-const adjectivesQuestions = adjectivesData.map(item=>{
+const adjectivesQuestions = adjectivesData.slice(0,25).map(item=>{
   const [text, ed, ing, correct] = item;
   const parts = text.split('___');
   return {before: parts[0], after: parts[1]||'', accepted:[correct===0?ed:ing]};
 });
-const firstCondQuestions = firstCondData.map(item=>{
+const firstCondQuestions = firstCondData.slice(0,25).map(item=>{
   const [prompt, ...accepted] = item;
   return {prompt, accepted};
 });
-const secondCondQuestions = secondCondData.map(item=>{
+const secondCondQuestions = secondCondData.slice(0,25).map(item=>{
   const [prompt, ...accepted] = item;
   return {prompt, accepted};
 });
-const passiveQuestions = passiveData.map(item=>{
+const passiveQuestions = passiveData.slice(0,25).map(item=>{
   const [prompt, ...accepted] = item;
   return {prompt, accepted};
 });
