@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles & Time Expressions Practice</title>
+<style>
+  :root {
+    --navy: #0b3d7a;
+    --blue: #1565c0;
+    --gold: #f5b700;
+    --green: #2e7d32;
+    --red: #c62828;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 0 0 60px 0;
+    color: #1b1b1b;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.7em;
+  }
+  header p {
+    margin: 8px 0 0;
+    opacity: 0.9;
+  }
+  .container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .rule-box {
+    background: var(--card);
+    border-left: 6px solid var(--gold);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .rule-box h3 { margin-top: 0; color: var(--navy); }
+  .rule-box ul { margin: 8px 0 0; padding-left: 20px; }
+  section.exercise {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 26px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  section.exercise h2 {
+    color: var(--navy);
+    font-size: 1.15em;
+    border-bottom: 2px solid #e0e6ef;
+    padding-bottom: 8px;
+    margin-top: 0;
+  }
+  .instructions {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 14px;
+  }
+  .item {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #fafbfd;
+  }
+  .item label { display: block; margin-bottom: 6px; }
+  .item input[type="text"] {
+    width: 90px;
+    padding: 5px 8px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 1em;
+  }
+  .item input[type="text"].wide { width: 280px; }
+  .mc-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .mc-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #eef3fa;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 0;
+    font-size: 0.95em;
+  }
+  .mc-options input { cursor: pointer; }
+  .word-bank {
+    background: #fff8e1;
+    border: 1px dashed #e0b400;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 0.95em;
+  }
+  .word-bank strong { color: #8a6d00; }
+  .reorder-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .chip {
+    background: #e3eefc;
+    border: 1px solid #9cc3ef;
+    border-radius: 16px;
+    padding: 4px 11px;
+    font-size: 0.9em;
+    color: var(--navy);
+  }
+  .match-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .match-row .left {
+    flex: 1 1 320px;
+    background: #eef3fa;
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+  select {
+    padding: 6px 8px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+    font-size: 0.95em;
+  }
+  button.check-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  button.check-btn:hover { background: var(--navy); }
+  .feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    min-height: 20px;
+  }
+  .correct-mark { color: var(--green); }
+  .incorrect-mark { color: var(--red); }
+  .explain {
+    font-weight: normal;
+    font-size: 0.85em;
+    color: #444;
+    display: block;
+    margin-top: 2px;
+  }
+  .score-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 1.05em;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .score-bar span { color: var(--gold); font-weight: bold; }
+  .reset-btn {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.85em;
+    margin-left: 14px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: rgba(255,255,255,0.15); }
+  .final-banner {
+    text-align: center;
+    padding: 24px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #fff8e1, #ffecb3);
+    border: 2px solid var(--gold);
+    display: none;
+  }
+  .name-box {
+    background: #eaf3ff;
+    border: 1px solid #bcd9f0;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .name-box label { font-weight: bold; color: var(--navy); }
+  .name-box input {
+    padding: 7px 10px;
+    border: 1px solid #9cc3ef;
+    border-radius: 6px;
+    font-size: 1em;
+    flex: 1 1 220px;
+  }
+  #sendStatus { font-size: 0.85em; color: #555; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<div class="score-bar">
+  Score: <span id="scoreDisplay">0</span> / <span id="totalDisplay">0</span>
+  <button class="reset-btn" onclick="resetAll()">Reset All</button>
+</div>
+
+<header>
+  <h1>🎯 Articles (a / an / the) & Time Expressions</h1>
+  <p>Practice worksheet — 6 task types, 10 questions each</p>
+</header>
+
+<div class="container">
+
+  <div class="name-box">
+    <label for="studentNameInput">Your name:</label>
+    <input type="text" id="studentNameInput" placeholder="Type your full name so your teacher can see your results">
+    <span id="sendStatus">Results are sent to your teacher automatically after each exercise.</span>
+  </div>
+
+  <div class="rule-box">
+    <h3>Quick Reminder</h3>
+    <ul>
+      <li><strong>a / an</strong> — first mention of a singular countable noun (<em>a cat, an hour</em>). Use <strong>a</strong> before a consonant <em>sound</em> and <strong>an</strong> before a vowel <em>sound</em>.</li>
+      <li><strong>the</strong> — when the listener/reader already knows which one (<em>the school</em>, <em>the year 1912</em>).</li>
+      <li><strong>no article (—)</strong> — general statements with plural or uncountable nouns (<em>Students are important. Water is life.</em>).</li>
+      <li>Special case: <em>time capsule</em> — "<strong>A</strong> time capsule is a container…" (general, first mention) vs "<strong>Time capsules</strong> are popular" (plural, general — no article).</li>
+    </ul>
+  </div>
+
+  <!-- EXERCISE 1: Multiple Choice -->
+  <section class="exercise" id="ex1">
+    <h2>Exercise 1 — Multiple Choice (10 items)</h2>
+    <p class="instructions">Choose the correct article for each sentence.</p>
+
+    <div class="item" data-answer="an"><label>1. ____ apple a day keeps the doctor away.</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q1" value="a"> a</label><label><input type="radio" name="q1" value="an"> an</label><label><input type="radio" name="q1" value="the"> the</label><label><input type="radio" name="q1" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="the"><label>2. Have you seen ____ moon tonight? It's huge!</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q2" value="a"> a</label><label><input type="radio" name="q2" value="an"> an</label><label><input type="radio" name="q2" value="the"> the</label><label><input type="radio" name="q2" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="-"><label>3. ____ Honesty is the best policy.</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q3" value="a"> a</label><label><input type="radio" name="q3" value="an"> an</label><label><input type="radio" name="q3" value="the"> the</label><label><input type="radio" name="q3" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="a"><label>4. She works as ____ university lecturer. (hint: sound, not spelling!)</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q4" value="a"> a</label><label><input type="radio" name="q4" value="an"> an</label><label><input type="radio" name="q4" value="the"> the</label><label><input type="radio" name="q4" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="the"><label>5. This is ____ best movie I have ever seen.</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q5" value="a"> a</label><label><input type="radio" name="q5" value="an"> an</label><label><input type="radio" name="q5" value="the"> the</label><label><input type="radio" name="q5" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="an"><label>6. I need ____ umbrella — it's raining.</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q6" value="a"> a</label><label><input type="radio" name="q6" value="an"> an</label><label><input type="radio" name="q6" value="the"> the</label><label><input type="radio" name="q6" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="-"><label>7. ____ Lions are powerful predators.</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q7" value="a"> a</label><label><input type="radio" name="q7" value="an"> an</label><label><input type="radio" name="q7" value="the"> the</label><label><input type="radio" name="q7" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="the"><label>8. Could you pass me ____ salt, please?</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q8" value="a"> a</label><label><input type="radio" name="q8" value="an"> an</label><label><input type="radio" name="q8" value="the"> the</label><label><input type="radio" name="q8" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="the"><label>9. ____ Eiffel Tower is in Paris.</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q9" value="a"> a</label><label><input type="radio" name="q9" value="an"> an</label><label><input type="radio" name="q9" value="the"> the</label><label><input type="radio" name="q9" value="-"> (no article)</label>
+      </div></div>
+
+    <div class="item" data-answer="an"><label>10. We need ____ hour to finish this test.</label>
+      <div class="mc-options">
+        <label><input type="radio" name="q10" value="a"> a</label><label><input type="radio" name="q10" value="an"> an</label><label><input type="radio" name="q10" value="the"> the</label><label><input type="radio" name="q10" value="-"> (no article)</label>
+      </div></div>
+
+    <button class="check-btn" onclick="checkMC('ex1')">Check Answers</button>
+    <div class="feedback" id="fb-ex1"></div>
+  </section>
+
+  <!-- EXERCISE 2: Gap-fill with word bank -->
+  <section class="exercise" id="ex2">
+    <h2>Exercise 2 — Gap-Fill (Word Bank, 10 items)</h2>
+    <div class="word-bank"><strong>Word bank:</strong> a · an · the · — (no article, write "-")</div>
+    <p class="instructions">Fill each gap with the correct word from the bank.</p>
+
+    <div class="item" data-answer="an"><label>1. I found ____ old photo in the attic yesterday.</label><input type="text" id="g1"></div>
+    <div class="item" data-answer="the"><label>2. Teachers at ____ school where I studied were very kind.</label><input type="text" id="g2"></div>
+    <div class="item" data-answer="-"><label>3. ____ Time capsules are popular gifts at graduations.</label><input type="text" id="g3"></div>
+    <div class="item" data-answer="an"><label>4. It took us almost ____ hour to finish the exam.</label><input type="text" id="g4"></div>
+    <div class="item" data-answer="the"><label>5. Scientists buried a capsule in ____ year 1912.</label><input type="text" id="g5"></div>
+    <div class="item" data-answer="-"><label>6. ____ Water is essential for every living thing.</label><input type="text" id="g6"></div>
+    <div class="item" data-answer="the"><label>7. She is ____ only person who can fix this.</label><input type="text" id="g7"></div>
+    <div class="item" data-answer="an"><label>8. I saw ____ unusual bird in the park this morning.</label><input type="text" id="g8"></div>
+    <div class="item" data-answer="-"><label>9. ____ Dogs make loyal companions.</label><input type="text" id="g9"></div>
+    <div class="item" data-answer="the"><label>10. Can you open ____ window? It's hot in here.</label><input type="text" id="g10"></div>
+
+    <button class="check-btn" onclick="checkGap('ex2', ['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10'])">Check Answers</button>
+    <div class="feedback" id="fb-ex2"></div>
+  </section>
+
+  <!-- EXERCISE 3: Error Correction -->
+  <section class="exercise" id="ex3">
+    <h2>Exercise 3 — Error Correction (10 items)</h2>
+    <p class="instructions">Each sentence has ONE article mistake. Type the correction (just the word that should replace the wrong article, or "-" if an article should be removed).</p>
+
+    <div class="item" data-answer="a"><label>1. My brother is an university student. &rarr; should be: ____</label><input type="text" id="e1"></div>
+    <div class="item" data-answer="-"><label>2. The students are important for the future of the country. &rarr; (remove the article before "students")</label><input type="text" id="e2"></div>
+    <div class="item" data-answer="the"><label>3. We visited a Eiffel Tower last summer. &rarr; should be: ____</label><input type="text" id="e3"></div>
+    <div class="item" data-answer="an"><label>4. Could I borrow a umbrella? It's raining. &rarr; should be: ____</label><input type="text" id="e4"></div>
+    <div class="item" data-answer="-"><label>5. The honesty is the best policy. &rarr; (remove the article before "honesty")</label><input type="text" id="e5"></div>
+    <div class="item" data-answer="a"><label>6. I had an good time at the party. &rarr; should be: ____</label><input type="text" id="e6"></div>
+    <div class="item" data-answer="the"><label>7. She is best student in the class. &rarr; should be: ____</label><input type="text" id="e7"></div>
+    <div class="item" data-answer="an"><label>8. He works as a engineer at a tech company. &rarr; should be: ____</label><input type="text" id="e8"></div>
+    <div class="item" data-answer="-"><label>9. The water covers most of the Earth's surface. &rarr; (remove the article before "water")</label><input type="text" id="e9"></div>
+    <div class="item" data-answer="the"><label>10. I want to visit a moon someday. &rarr; should be: ____</label><input type="text" id="e10"></div>
+
+    <button class="check-btn" onclick="checkGap('ex3', ['e1','e2','e3','e4','e5','e6','e7','e8','e9','e10'])">Check Answers</button>
+    <div class="feedback" id="fb-ex3"></div>
+  </section>
+
+  <!-- EXERCISE 4: Sentence Transformation -->
+  <section class="exercise" id="ex4">
+    <h2>Exercise 4 — Sentence Transformation (10 items)</h2>
+    <p class="instructions">Rewrite each sentence changing <em>singular → plural</em> (or plural → singular), adjusting the article so the meaning stays general/correct. Type your full sentence.</p>
+
+    <div class="item" data-keywords="cats,are,loyal,pets"><label>1. Singular → Plural: "A cat is a loyal pet."</label><input type="text" class="wide" id="t1" placeholder="e.g. Cats are loyal pets."></div>
+    <div class="item" data-keywords="a,student,needs,practice"><label>2. Plural → Singular: "Students need practice."</label><input type="text" class="wide" id="t2" placeholder="e.g. A student needs practice."></div>
+    <div class="item" data-keywords="time,capsules,are,special,containers"><label>3. Singular → Plural: "A time capsule is a special container."</label><input type="text" class="wide" id="t3" placeholder="e.g. Time capsules are special containers."></div>
+    <div class="item" data-keywords="apples,are,healthy,snacks"><label>4. Singular → Plural: "An apple is a healthy snack."</label><input type="text" class="wide" id="t4" placeholder="e.g. Apples are healthy snacks."></div>
+    <div class="item" data-keywords="a,teacher,is,important,society"><label>5. Plural → Singular: "Teachers are important for society."</label><input type="text" class="wide" id="t5" placeholder="e.g. A teacher is important for society."></div>
+    <div class="item" data-keywords="books,can,change,life"><label>6. Singular → Plural: "A book can change your life."</label><input type="text" class="wide" id="t6" placeholder="e.g. Books can change your life."></div>
+    <div class="item" data-keywords="a,child,needs,love,attention"><label>7. Plural → Singular: "Children need love and attention."</label><input type="text" class="wide" id="t7" placeholder="e.g. A child needs love and attention."></div>
+    <div class="item" data-keywords="elephants,never,forget"><label>8. Singular → Plural: "An elephant never forgets."</label><input type="text" class="wide" id="t8" placeholder="e.g. Elephants never forget."></div>
+    <div class="item" data-keywords="good,friends,are,hard,find"><label>9. Singular → Plural: "A good friend is hard to find."</label><input type="text" class="wide" id="t9" placeholder="e.g. Good friends are hard to find."></div>
+    <div class="item" data-keywords="a,doctor,saves,lives,day"><label>10. Plural → Singular: "Doctors save lives every day."</label><input type="text" class="wide" id="t10" placeholder="e.g. A doctor saves lives every day."></div>
+
+    <button class="check-btn" onclick="checkTransform('ex4', ['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10'])">Check Answers (self-check)</button>
+    <div class="feedback" id="fb-ex4"></div>
+  </section>
+
+  <!-- EXERCISE 5: Sentence Reordering -->
+  <section class="exercise" id="ex5">
+    <h2>Exercise 5 — Sentence Reordering (10 items)</h2>
+    <p class="instructions">Put the words/chunks in the correct order and type the full sentence (capital letter and full stop included).</p>
+
+    <div class="item" data-answer="an apple is healthy.">
+      <div class="reorder-words"><span class="chip">is</span><span class="chip">An</span><span class="chip">healthy</span><span class="chip">apple</span></div>
+      <input type="text" class="wide" id="r1" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="the year 1912 is famous for the titanic.">
+      <div class="reorder-words"><span class="chip">for</span><span class="chip">is</span><span class="chip">The year 1912</span><span class="chip">famous</span><span class="chip">the Titanic.</span></div>
+      <input type="text" class="wide" id="r2" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="time capsules are popular presents.">
+      <div class="reorder-words"><span class="chip">are</span><span class="chip">Time capsules</span><span class="chip">presents</span><span class="chip">popular</span></div>
+      <input type="text" class="wide" id="r3" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="the sun rises in the east.">
+      <div class="reorder-words"><span class="chip">rises</span><span class="chip">The sun</span><span class="chip">the east</span><span class="chip">in</span></div>
+      <input type="text" class="wide" id="r4" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="she bought a new laptop yesterday.">
+      <div class="reorder-words"><span class="chip">a new laptop</span><span class="chip">She</span><span class="chip">yesterday</span><span class="chip">bought</span></div>
+      <input type="text" class="wide" id="r5" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="the students in the class passed the exam.">
+      <div class="reorder-words"><span class="chip">in the class</span><span class="chip">The students</span><span class="chip">passed</span><span class="chip">the exam.</span></div>
+      <input type="text" class="wide" id="r6" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="an elephant is the largest land animal.">
+      <div class="reorder-words"><span class="chip">is</span><span class="chip">An elephant</span><span class="chip">land animal</span><span class="chip">the largest</span></div>
+      <input type="text" class="wide" id="r7" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="we watched the sunset from the beach.">
+      <div class="reorder-words"><span class="chip">from the beach</span><span class="chip">We watched</span><span class="chip">the sunset</span></div>
+      <input type="text" class="wide" id="r8" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="a good book is a true friend.">
+      <div class="reorder-words"><span class="chip">is</span><span class="chip">A good book</span><span class="chip">a true friend.</span></div>
+      <input type="text" class="wide" id="r9" placeholder="Type the full sentence"></div>
+
+    <div class="item" data-answer="time flies when you are having fun.">
+      <div class="reorder-words"><span class="chip">flies</span><span class="chip">Time</span><span class="chip">fun.</span><span class="chip">when you are having</span></div>
+      <input type="text" class="wide" id="r10" placeholder="Type the full sentence"></div>
+
+    <button class="check-btn" onclick="checkReorder('ex5', ['r1','r2','r3','r4','r5','r6','r7','r8','r9','r10'])">Check Answers</button>
+    <div class="feedback" id="fb-ex5"></div>
+  </section>
+
+  <!-- EXERCISE 6: Matching -->
+  <section class="exercise" id="ex6">
+    <h2>Exercise 6 — Matching (10 items)</h2>
+    <p class="instructions">Match each sentence to the rule it demonstrates.</p>
+
+    <div class="match-row" data-answer="known"><div class="left">1. "Teachers at <strong>the</strong> school greeted the new students."</div>
+      <select id="m1"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="general"><div class="left">2. "Water is essential for life."</div>
+      <select id="m2"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="first"><div class="left">3. "I saw <strong>a</strong> cat in the garden."</div>
+      <select id="m3"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="known"><div class="left">4. "...the year 1912." (there was only one such year)</div>
+      <select id="m4"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="general"><div class="left">5. "Dogs are loyal animals."</div>
+      <select id="m5"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="first"><div class="left">6. "I bought <strong>an</strong> umbrella this morning."</div>
+      <select id="m6"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="known"><div class="left">7. "The boy sitting next to me is my cousin."</div>
+      <select id="m7"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="general"><div class="left">8. "Honesty is the best policy."</div>
+      <select id="m8"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="first"><div class="left">9. "She found <strong>a</strong> wallet on the street."</div>
+      <select id="m9"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <div class="match-row" data-answer="known"><div class="left">10. "The sun rises in the east." (there is only one sun/east)</div>
+      <select id="m10"><option value="">-- choose rule --</option><option value="first">First mention (a/an)</option><option value="known">Known information (the)</option><option value="general">General statement (no article)</option></select></div>
+
+    <button class="check-btn" onclick="checkMatch('ex6', ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'])">Check Answers</button>
+    <div class="feedback" id="fb-ex6"></div>
+  </section>
+
+  <div class="final-banner" id="finalBanner"></div>
+
+</div>
+
+<script>
+// ============ TELEGRAM DELIVERY ============
+const BOT_TOKEN = '9043367174:AAEeo8f89zQAzezb2fjrzrcVUWdU2m5b3d4';
+const CHAT_ID = '5700762593';
+const SECTION_LABELS = {
+  ex1: '1. Multiple Choice',
+  ex2: '2. Gap-Fill (Word Bank)',
+  ex3: '3. Error Correction',
+  ex4: '4. Sentence Transformation',
+  ex5: '5. Sentence Reordering',
+  ex6: '6. Matching'
+};
+const SECTION_ORDER = ['ex1','ex2','ex3','ex4','ex5','ex6'];
+
+async function sendResultsToTelegram(justCompleted) {
+  const nameInput = document.getElementById('studentNameInput');
+  const studentName = nameInput ? nameInput.value.trim() : '';
+  const statusEl = document.getElementById('sendStatus');
+  if (!studentName) {
+    if (statusEl) statusEl.textContent = '⬅️ Enter your name above so your result can be sent to your teacher.';
+    return;
+  }
+  let totalScore = 0, totalPossible = 0;
+  const lines = [`📘 Articles & Time Expressions — ${studentName}`, ''];
+  SECTION_ORDER.forEach(key => {
+    const label = SECTION_LABELS[key];
+    if (scoredSections[key]) {
+      const { score, total } = scoredSections[key];
+      lines.push(`${label}: ${score}/${total}`);
+      totalScore += score;
+      totalPossible += total;
+    } else {
+      lines.push(`${label}: not completed yet`);
+    }
+  });
+  lines.push('');
+  lines.push(`Total so far: ${totalScore}/${totalPossible}`);
+  if (justCompleted) lines.push(`Just finished: ${SECTION_LABELS[justCompleted]}`);
+  lines.push(`Sent: ${new Date().toLocaleString()}`);
+
+  if (statusEl) statusEl.textContent = 'Sending to your teacher…';
+  try {
+    const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: CHAT_ID, text: lines.join('\n') })
+    });
+    const json = await resp.json();
+    if (statusEl) {
+      statusEl.textContent = json.ok
+        ? `✅ Sent to your teacher (${new Date().toLocaleTimeString()})`
+        : '⚠️ Could not reach Telegram just now — it will retry on the next exercise you check.';
+    }
+  } catch (e) {
+    if (statusEl) statusEl.textContent = '⚠️ Could not reach Telegram just now — it will retry on the next exercise you check.';
+  }
+}
+
+let scoredSections = {};
+
+function updateScoreBar() {
+  let score = 0, total = 0;
+  for (const k in scoredSections) {
+    score += scoredSections[k].score;
+    total += scoredSections[k].total;
+  }
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('totalDisplay').textContent = total;
+
+  const banner = document.getElementById('finalBanner');
+  const sectionsCompleted = Object.keys(scoredSections).length;
+  if (sectionsCompleted === 6) {
+    const pct = Math.round((score/total)*100);
+    let msg = '';
+    if (pct >= 90) msg = "🌟 Excellent work! You've mastered articles & time expressions.";
+    else if (pct >= 70) msg = "👍 Good job! Review your mistakes above and try again.";
+    else msg = "💪 Keep practicing — review the rule box at the top and retry!";
+    banner.style.display = 'block';
+    banner.innerHTML = `<strong>Final Score: ${score}/${total} (${pct}%)</strong><br>${msg}`;
+  }
+}
+
+function norm(s) {
+  return (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,!?]+$/, '');
+}
+
+function checkMC(sectionId) {
+  const items = document.querySelectorAll('#' + sectionId + ' .item');
+  let score = 0;
+  items.forEach((item, idx) => {
+    const correct = item.dataset.answer;
+    const name = 'q' + (idx + 1);
+    const checked = item.querySelector('input[name="' + name + '"]:checked');
+    const val = checked ? checked.value : null;
+    const isCorrect = val === correct;
+    if (isCorrect) score++;
+    item.style.background = isCorrect ? '#e8f5e9' : (val ? '#ffebee' : '#fafbfd');
+  });
+  scoredSections[sectionId] = { score, total: items.length };
+  document.getElementById('fb-' + sectionId).innerHTML =
+    `<span class="${score===items.length ? 'correct-mark' : 'incorrect-mark'}">You scored ${score} / ${items.length}</span>`;
+  updateScoreBar();
+  sendResultsToTelegram(sectionId);
+}
+
+function checkGap(sectionId, ids) {
+  const items = document.querySelectorAll('#' + sectionId + ' .item');
+  let score = 0;
+  items.forEach((item, idx) => {
+    const correct = norm(item.dataset.answer);
+    const input = document.getElementById(ids[idx]);
+    const val = norm(input.value);
+    const isCorrect = val === correct;
+    if (isCorrect) score++;
+    item.style.background = isCorrect ? '#e8f5e9' : '#ffebee';
+    input.style.border = isCorrect ? '1px solid #2e7d32' : '1px solid #c62828';
+  });
+  scoredSections[sectionId] = { score, total: items.length };
+  document.getElementById('fb-' + sectionId).innerHTML =
+    `<span class="${score===items.length ? 'correct-mark' : 'incorrect-mark'}">You scored ${score} / ${items.length}</span>`;
+  updateScoreBar();
+  sendResultsToTelegram(sectionId);
+}
+
+function checkTransform(sectionId, ids) {
+  const items = document.querySelectorAll('#' + sectionId + ' .item');
+  let score = 0;
+  items.forEach((item, idx) => {
+    const keywords = item.dataset.keywords.split(',').map(k => k.trim().toLowerCase());
+    const input = document.getElementById(ids[idx]);
+    const val = norm(input.value);
+    const hitCount = keywords.filter(k => val.includes(k)).length;
+    const isCorrect = hitCount >= Math.ceil(keywords.length * 0.75);
+    if (isCorrect) score++;
+    item.style.background = isCorrect ? '#e8f5e9' : '#fff3e0';
+    input.style.border = isCorrect ? '1px solid #2e7d32' : '1px solid #e0a300';
+  });
+  scoredSections[sectionId] = { score, total: items.length };
+  document.getElementById('fb-' + sectionId).innerHTML =
+    `<span class="${score===items.length ? 'correct-mark' : 'incorrect-mark'}">Approx. ${score} / ${items.length} correct</span>
+     <span class="explain">(This exercise allows several valid phrasings, so the check is approximate — review any marked orange.)</span>`;
+  updateScoreBar();
+  sendResultsToTelegram(sectionId);
+}
+
+function checkReorder(sectionId, ids) {
+  const items = document.querySelectorAll('#' + sectionId + ' .item');
+  let score = 0;
+  items.forEach((item, idx) => {
+    const correct = norm(item.dataset.answer);
+    const input = document.getElementById(ids[idx]);
+    const val = norm(input.value);
+    const isCorrect = val === correct;
+    if (isCorrect) score++;
+    item.style.background = isCorrect ? '#e8f5e9' : '#ffebee';
+    input.style.border = isCorrect ? '1px solid #2e7d32' : '1px solid #c62828';
+  });
+  scoredSections[sectionId] = { score, total: items.length };
+  document.getElementById('fb-' + sectionId).innerHTML =
+    `<span class="${score===items.length ? 'correct-mark' : 'incorrect-mark'}">You scored ${score} / ${items.length}</span>`;
+  updateScoreBar();
+  sendResultsToTelegram(sectionId);
+}
+
+function checkMatch(sectionId, ids) {
+  const rows = document.querySelectorAll('#' + sectionId + ' .match-row');
+  let score = 0;
+  rows.forEach((row, idx) => {
+    const correct = row.dataset.answer;
+    const select = document.getElementById(ids[idx]);
+    const isCorrect = select.value === correct;
+    if (isCorrect) score++;
+    row.style.background = isCorrect ? '#e8f5e9' : (select.value ? '#ffebee' : 'transparent');
+  });
+  scoredSections[sectionId] = { score, total: rows.length };
+  document.getElementById('fb-' + sectionId).innerHTML =
+    `<span class="${score===rows.length ? 'correct-mark' : 'incorrect-mark'}">You scored ${score} / ${rows.length}</span>`;
+  updateScoreBar();
+  sendResultsToTelegram(sectionId);
+}
+
+function resetAll() {
+  document.querySelectorAll('input[type="text"]').forEach(i => { i.value = ''; i.style.border = '1px solid #bbb'; });
+  document.querySelectorAll('input[type="radio"]').forEach(i => { i.checked = false; });
+  document.querySelectorAll('select').forEach(s => { s.value = ''; });
+  document.querySelectorAll('.item, .match-row').forEach(el => { el.style.background = ''; });
+  document.querySelectorAll('.feedback').forEach(f => f.innerHTML = '');
+  scoredSections = {};
+  document.getElementById('finalBanner').style.display = 'none';
+  const statusEl = document.getElementById('sendStatus');
+  if (statusEl) statusEl.textContent = 'Results are sent to your teacher automatically after each exercise.';
+  updateScoreBar();
+}
+</script>
+
+</body>
+</html>
