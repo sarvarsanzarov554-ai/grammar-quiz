@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Workout - Set 2</title>
+<style>
+  :root{
+    --sky:#6cabdd;
+    --sky-dark:#4a8fc7;
+    --navy:#1c2c5b;
+    --navy-light:#2a3d7a;
+    --white:#ffffff;
+    --bg1:#bcd9f0;
+    --bg2:#eaf4fb;
+    --correct:#2e7d32;
+    --incorrect:#c62828;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+    color:var(--navy);
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  header{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 55%,var(--sky) 100%);
+    color:var(--white);
+    padding:28px 16px 22px;
+    text-align:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.15);
+  }
+  header .eyebrow{letter-spacing:3px;font-size:11px;text-transform:uppercase;opacity:0.85;margin-bottom:6px;}
+  header h1{margin:0;font-size:26px;font-weight:800;}
+  header p{margin:8px 0 0;font-size:14px;opacity:0.9;}
+  #name-gate{
+    max-width:420px;margin:60px auto;background:var(--white);border-radius:16px;
+    padding:28px 22px;box-shadow:0 8px 24px rgba(28,44,91,0.18);text-align:center;
+  }
+  #name-gate h2{margin:0 0 6px;font-size:19px;color:var(--navy);}
+  #name-gate p{margin:0 0 16px;font-size:13px;color:var(--navy-light);}
+  #name-gate input{
+    width:100%;font-size:16px;padding:12px;border-radius:10px;border:2px solid var(--sky);
+    text-align:center;margin-bottom:14px;
+  }
+  #name-gate button{
+    width:100%;background:var(--navy);color:var(--white);border:none;padding:13px;
+    border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;
+  }
+  #name-gate .resume-note{font-size:12px;color:var(--sky-dark);margin:-8px 0 14px;font-weight:700;}
+  #app{display:none;}
+  .tabs{display:flex;max-width:900px;margin:18px auto 0;padding:0 12px;gap:8px;flex-wrap:wrap;justify-content:center;}
+  .tab-btn{
+    flex:1 1 140px;background:var(--white);border:2px solid var(--sky);color:var(--navy);
+    padding:12px 8px;border-radius:12px;font-size:12.5px;font-weight:700;cursor:pointer;
+    text-align:center;transition:all .15s ease;
+  }
+  .tab-btn.active{background:var(--navy);border-color:var(--navy);color:var(--white);}
+  .tab-btn .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--correct);margin-left:5px;vertical-align:middle;}
+  main{max-width:900px;margin:0 auto;padding:18px 12px 0;}
+  .panel{display:none;}
+  .panel.active{display:block;}
+  .score-bar{position:sticky;top:0;z-index:5;background:var(--bg2);padding:10px 0 12px;}
+  .score-display{text-align:center;margin-top:0;font-weight:800;font-size:16px;color:var(--navy);min-height:22px;}
+  .q-card{
+    background:var(--white);border-radius:12px;padding:14px 16px;margin-bottom:10px;
+    box-shadow:0 2px 6px rgba(28,44,91,0.08);border-left:5px solid var(--sky);
+  }
+  .q-card.correct{border-left-color:var(--correct);background:#f1f9f1;}
+  .q-card.incorrect{border-left-color:var(--incorrect);background:#fdf1f1;}
+  .q-card.hidden{display:none;}
+  .mini-check-btn{
+    background:var(--navy);color:var(--white);border:none;padding:10px 18px;border-radius:8px;
+    font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;
+  }
+  .mini-check-btn:active{transform:scale(0.98);}
+  .next-btn{
+    display:block;background:var(--correct);color:var(--white);border:none;padding:10px 18px;
+    border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;
+  }
+  .next-btn:active{transform:scale(0.98);}
+  input.blank-input:disabled{opacity:0.75;border-color:var(--correct);}
+  .q-num{font-size:12px;font-weight:800;color:var(--sky-dark);margin-bottom:4px;}
+  .q-text{font-size:15px;line-height:1.6;margin-bottom:8px;}
+  input.blank-input{
+    font-size:15px;padding:5px 8px;border-radius:6px;border:2px solid var(--sky);
+    background:var(--white);color:var(--navy);font-weight:700;margin:2px 4px;
+    width:150px;max-width:60vw;text-align:center;
+  }
+  input.blank-input:focus{outline:none;border-color:var(--navy);}
+  .prompt-text{font-size:14px;line-height:1.6;margin-bottom:10px;color:var(--navy-light);font-weight:600;}
+  input.blank-input-wide{
+    font-size:15px;padding:10px 12px;border-radius:8px;border:2px solid var(--sky);
+    background:var(--white);color:var(--navy);font-weight:700;
+    width:100%;text-align:left;
+  }
+  input.blank-input-wide:focus{outline:none;border-color:var(--navy);}
+  input.blank-input-wide:disabled{opacity:0.75;border-color:var(--correct);}
+  .feedback{font-size:13px;font-weight:700;margin-top:4px;min-height:16px;}
+  .feedback.ok{color:var(--correct);}
+  .feedback.no{color:var(--incorrect);}
+  .report-card{background:var(--white);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(28,44,91,0.1);}
+  .report-card h3{margin:0 0 8px;font-size:16px;color:var(--navy);}
+  .report-score{font-size:22px;font-weight:800;color:var(--navy);}
+  .report-pct{font-size:13px;color:var(--navy-light);margin-left:6px;}
+  .miss-row{font-size:13px;margin:6px 0;padding:8px 10px;background:#fdf1f1;border-left:3px solid var(--incorrect);border-radius:6px;}
+  .miss-row b{color:var(--navy);}
+  .not-started{color:var(--navy-light);font-size:14px;font-style:italic;}
+  .send-status{
+    text-align:center;font-weight:800;font-size:14px;padding:12px;border-radius:10px;margin-top:4px;
+  }
+  .send-status.ok{background:#e8f5e9;color:var(--correct);}
+  .send-status.pending{background:#eaf4fb;color:var(--sky-dark);}
+  .send-status.fail{background:#fdf1f1;color:var(--incorrect);}
+  .copy-btn{
+    display:block;width:100%;background:var(--sky);color:var(--navy);border:none;padding:14px;
+    border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px;text-decoration:none;text-align:center;
+  }
+  .copy-btn:active{transform:scale(0.98);}
+  .copy-hint{text-align:center;font-size:12px;color:var(--navy-light);margin-top:8px;}
+  textarea#report-raw{
+    width:100%;min-height:160px;font-family:ui-monospace,monospace;font-size:12.5px;
+    border-radius:10px;border:2px solid var(--sky);padding:10px;margin-top:10px;color:var(--navy);
+  }
+  footer{text-align:center;font-size:12px;color:var(--navy-light);opacity:0.7;margin-top:20px;padding:0 20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Grammar Practice</div>
+  <h1>English Grammar Workout — Set 2</h1>
+  <p id="header-sub">6 exercises &middot; 25 questions each</p>
+</header>
+
+<div id="name-gate">
+  <h2>Before you start</h2>
+  <p>Type your name so your teacher can see your results.</p>
+  <input type="text" id="student-name-input" placeholder="Your full name" autocomplete="off">
+  <div class="resume-note" id="resume-note" style="display:none;">Welcome back — your progress was saved. You'll pick up where you left off.</div>
+  <button onclick="startQuiz()">Start</button>
+</div>
+
+<div id="app">
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="modals">Modals of Obligation</button>
+  <button class="tab-btn" data-tab="pronouns">Indefinite Pronouns</button>
+  <button class="tab-btn" data-tab="adjectives">-ed / -ing Adjectives</button>
+  <button class="tab-btn" data-tab="firstcond">1st Conditional</button>
+  <button class="tab-btn" data-tab="secondcond">2nd Conditional</button>
+  <button class="tab-btn" data-tab="passive">Passive Voice</button>
+  <button class="tab-btn" data-tab="report">My Report</button>
+</div>
+
+<main>
+  <div class="panel active" id="panel-modals">
+    <div class="score-bar"><div class="score-display" id="score-modals"></div></div>
+    <div id="list-modals"></div>
+  </div>
+  <div class="panel" id="panel-pronouns">
+    <div class="score-bar"><div class="score-display" id="score-pronouns"></div></div>
+    <div id="list-pronouns"></div>
+  </div>
+  <div class="panel" id="panel-adjectives">
+    <div class="score-bar"><div class="score-display" id="score-adjectives"></div></div>
+    <div id="list-adjectives"></div>
+  </div>
+  <div class="panel" id="panel-firstcond">
+    <div class="score-bar"><div class="score-display" id="score-firstcond"></div></div>
+    <div id="list-firstcond"></div>
+  </div>
+  <div class="panel" id="panel-secondcond">
+    <div class="score-bar"><div class="score-display" id="score-secondcond"></div></div>
+    <div id="list-secondcond"></div>
+  </div>
+  <div class="panel" id="panel-passive">
+    <div class="score-bar"><div class="score-display" id="score-passive"></div></div>
+    <div id="list-passive"></div>
+  </div>
+  <div class="panel" id="panel-report">
+    <div id="report-body"></div>
+  </div>
+</main>
+
+</div>
+
+<footer>must / mustn't / have to / don't have to &middot; some- in positive sentences, any- in negatives and questions &middot; -ed / -ing adjectives &middot; 1st &amp; 2nd conditionals &middot; passive voice &middot; your results are sent to your teacher automatically</footer>
+
+<script>
+// ============ TELEGRAM DELIVERY ============
+const BOT_TOKEN = '9043367174:AAEeo8f89zQAzezb2fjrzrcVUWdU2m5b3d4';
+const CHAT_ID = '5700762593';
+
+// ============ HELPERS ============
+const CONTRACTIONS = [
+  [/\bisn't\b/g,'is not'],[/\baren't\b/g,'are not'],[/\bwasn't\b/g,'was not'],[/\bweren't\b/g,'were not'],
+  [/\bdoesn't\b/g,'does not'],[/\bdon't\b/g,'do not'],[/\bdidn't\b/g,'did not'],
+  [/\bwon't\b/g,'will not'],[/\bwouldn't\b/g,'would not'],[/\bcouldn't\b/g,'could not'],
+  [/\bcan't\b/g,'cannot'],[/\bcan not\b/g,'cannot'],
+  [/\bhaven't\b/g,'have not'],[/\bhasn't\b/g,'has not'],[/\bhadn't\b/g,'had not'],
+  [/\bi'm\b/g,'i am'],[/\byou're\b/g,'you are'],[/\bwe're\b/g,'we are'],[/\bthey're\b/g,'they are'],
+  [/\bhe's\b/g,'he is'],[/\bshe's\b/g,'she is'],[/\bit's\b/g,'it is'],
+  [/\bi'll\b/g,'i will'],[/\byou'll\b/g,'you will'],[/\bhe'll\b/g,'he will'],[/\bshe'll\b/g,'she will'],
+  [/\bwe'll\b/g,'we will'],[/\bthey'll\b/g,'they will'],[/\bit'll\b/g,'it will'],
+  [/\bi'd\b/g,'i would'],[/\byou'd\b/g,'you would'],[/\bhe'd\b/g,'he would'],[/\bshe'd\b/g,'she would'],
+  [/\bwe'd\b/g,'we would'],[/\bthey'd\b/g,'they would'],
+  [/\bi've\b/g,'i have'],[/\byou've\b/g,'you have'],[/\bwe've\b/g,'we have'],[/\bthey've\b/g,'they have']
+];
+function normalize(s){
+  // Commas are stripped too: this quiz grades grammar, not punctuation, so a missing
+  // or extra comma around a clause boundary should never be the reason an answer fails.
+  let out = s.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[.?!,]+$/,'').replace(/,/g,'').replace(/\s+/g,' ');
+  CONTRACTIONS.forEach(([re,rep])=>{ out = out.replace(re,rep); });
+  return out.trim().replace(/\s+/g,' ');
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function slugifyName(s){
+  return s.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+}
+
+function modalAccepted(sg, code){
+  if(code===0) return sg ? ["must","has to"] : ["must","have to"];
+  if(code===1) return ["mustn't","must not"];
+  if(code===2) return sg ? ["has to","must"] : ["have to","must"];
+  return sg ? ["doesn't have to","does not have to"] : ["don't have to","do not have to"];
+}
+function pronounAccepted(prefix, type){
+  const persons = {some:["someone","somebody"], any:["anyone","anybody"], every:["everyone","everybody"], no:["no one","nobody","noone"]};
+  const things  = {some:["something"], any:["anything"], every:["everything"], no:["nothing"]};
+  const places  = {some:["somewhere"], any:["anywhere"], every:["everywhere"], no:["nowhere"]};
+  if(type==='person') return persons[prefix];
+  if(type==='thing') return things[prefix];
+  return places[prefix];
+}
+
+// ============ RAW DATA ============
+const modalsData = [
+["Employees","wear name tags at work.",0,0],
+["You","park in the staff area.",0,1],
+["She","renew her membership; it's still valid.",1,3],
+["Passengers","fasten their seatbelts during landing.",0,0],
+["He","shout in the library.",1,1],
+["We","bring our own tools; the site provides them.",0,3],
+["Students","submit the form by Friday.",0,0],
+["You","touch the exhibits.",0,1],
+["She","finish the report today; the deadline moved.",1,3],
+["Drivers","carry insurance documents.",0,0],
+["He","forget his badge tomorrow.",1,1],
+["I","pay for parking; it's free on weekends.",0,3],
+["New members","complete an orientation session.",0,0],
+["You","leave your bag unattended.",0,1],
+["She","wear a uniform at this company.",1,0],
+["They","arrive before 9 am.",0,0],
+["He","use his phone during the test.",1,1],
+["We","report every detail; a summary is enough.",0,3],
+["Visitors","sign in at reception.",0,0],
+["You","feed the animals at the zoo.",0,1],
+["He","retake the course; he already passed it.",1,3],
+["Soldiers","obey the chain of command.",0,0],
+["I","wake up early; it's Sunday.",0,3],
+["You","run near the pool.",0,1],
+["She","attend every session to get the certificate.",1,0]
+];
+
+const pronounsData = [
+["Is ___ sitting in this seat?","any","person"],
+["There's ___ wrong with the printer again.","some","thing"],
+["I haven't been ___ this interesting before.","any","place"],
+["We didn't tell ___ about the surprise party.","any","person"],
+["___ spilled coffee on the keyboard.","some","person"],
+["I don't need ___ else today, thanks.","any","thing"],
+["Did you notice ___ different about the office?","any","thing"],
+["There's ___ at the door; can you check?","some","person"],
+["___ here knows how to fix this printer.","no","person"],
+["I left my keys ___ in the kitchen.","some","place"],
+["She didn't mention ___ about leaving early.","any","thing"],
+["Could ___ please pass me the salt?","some","person"],
+["We looked ___ for the lost dog.","every","place"],
+["There isn't ___ left in the fridge.","any","thing"],
+["Has ___ seen my umbrella today?","any","person"],
+["___ called while you were in the meeting.","some","person"],
+["I can't find my glasses ___.","any","place"],
+["___ in this office works harder than Maria.","no","person"],
+["Is there ___ you'd like to add to the list?","any","thing"],
+["___ knocked over the trash can last night.","some","person"],
+["We searched ___ but the ring was gone.","every","place"],
+["I don't want ___ to find out about this yet.","any","person"],
+["There's ___ unusual in this report.","some","thing"],
+["Did ___ remember to lock the back door?","any","person"],
+["___ left their jacket on the chair.","some","person"]
+];
+
+const adjectivesData = [
+["The safety video was quite ___.","alarmed","alarming",1],
+["She looked ___ after hearing the good news.","delighted","delighting",0],
+["The traffic jam this morning was really ___.","frustrated","frustrating",1],
+["He felt ___ after losing the match.","frustrated","frustrating",0],
+["The museum tour was absolutely ___.","fascinated","fascinating",1],
+["I was ___ by the size of the ancient ruins.","astonished","astonishing",0],
+["The comedian's jokes were incredibly ___.","amused","amusing",1],
+["The audience looked ___ throughout the show.","amused","amusing",0],
+["The final chapter of the novel was ___.","satisfied","satisfying",1],
+["She felt ___ once the project was finally done.","satisfied","satisfying",0],
+["The safety drill left everyone feeling ___.","confused","confusing",0],
+["The new software update is ___ for most users.","confused","confusing",1],
+["The long queue at the bank was ___.","annoyed","annoying",1],
+["He became ___ waiting in the long queue.","annoyed","annoying",0],
+["The horror story kept us ___ all night.","terrified","terrifying",1],
+["The children were ___ of the thunderstorm.","terrified","terrifying",0],
+["The marathon left the runners completely ___.","exhausted","exhausting",0],
+["Organizing the entire event was ___.","exhausted","exhausting",1],
+["The missing luggage situation was quite ___.","worried","worrying",1],
+["She has been ___ about her upcoming interview.","worried","worrying",0],
+["The plot twist at the end was ___.","shocked","shocking",1],
+["Everyone in the room looked ___ at the news.","shocked","shocking",0],
+["The thick fog made driving feel ___.","disoriented","disorienting",1],
+["The hikers felt completely ___ in the dense forest.","disoriented","disorienting",0],
+["The surprise ending of the play was truly ___.","astonished","astonishing",1]
+];
+
+// [prompt, accepted answer(s)]
+const firstCondData = [
+["you / not practice / you / forget the steps","If you don't practice, you will forget the steps.","If you practice, you will not forget the steps.","Unless you practice, you will forget the steps."],
+["she / arrive on time / she / get a good seat","If she arrives on time, she will get a good seat.","If she doesn't arrive on time, she will not get a good seat.","Unless she arrives on time, she will not get a good seat."],
+["it / stay dry / the match / continue","If it stays dry, the match will continue.","If it doesn't stay dry, the match will not continue.","Unless it stays dry, the match will not continue."],
+["he / not revise / he / fail the quiz","If he doesn't revise, he will fail the quiz.","If he revises, he will not fail the quiz.","Unless he revises, he will fail the quiz."],
+["we / not confirm / the seats / be released","If we don't confirm, the seats will be released.","If we confirm, the seats will not be released.","Unless we confirm, the seats will be released."],
+["they / finish early / they / catch the earlier bus","If they finish early, they will catch the earlier bus.","If they don't finish early, they will not catch the earlier bus.","Unless they finish early, they will not catch the earlier bus."],
+["I / not update the software / my computer / stay vulnerable","If I don't update the software, my computer will stay vulnerable.","If I update the software, my computer will not stay vulnerable.","Unless I update the software, my computer will stay vulnerable."],
+["you / press that button / the alarm / go off","If you press that button, the alarm will go off.","If you don't press that button, the alarm will not go off.","Unless you press that button, the alarm will not go off."],
+["she / not wear gloves / her hands / get cold","If she doesn't wear gloves, her hands will get cold.","If she wears gloves, her hands will not get cold.","Unless she wears gloves, her hands will get cold."],
+["he / train consistently / he / improve his time","If he trains consistently, he will improve his time.","If he doesn't train consistently, he will not improve his time.","Unless he trains consistently, he will not improve his time."],
+["it / warm up / the ice / melt","If it warms up, the ice will melt.","If it doesn't warm up, the ice will not melt.","Unless it warms up, the ice will not melt."],
+["you / not submit the form / your application / be rejected","If you don't submit the form, your application will be rejected.","If you submit the form, your application will not be rejected.","Unless you submit the form, your application will be rejected."],
+["we / leave the lights on / the battery / die","If we leave the lights on, the battery will die.","If we don't leave the lights on, the battery will not die.","Unless we leave the lights on, the battery will not die."],
+["they / not water the garden / the plants / wilt","If they don't water the garden, the plants will wilt.","If they water the garden, the plants will not wilt.","Unless they water the garden, the plants will wilt."],
+["I / check the map / I / not get lost","If I check the map, I will not get lost.","If I don't check the map, I will get lost.","Unless I check the map, I will get lost."],
+["she / not charge her laptop / it / shut down","If she doesn't charge her laptop, it will shut down.","If she charges her laptop, it will not shut down.","Unless she charges her laptop, it will shut down."],
+["we / book early / we / save money","If we book early, we will save money.","If we don't book early, we will not save money.","Unless we book early, we will not save money."],
+["he / not follow the recipe / the cake / taste strange","If he doesn't follow the recipe, the cake will taste strange.","If he follows the recipe, the cake will not taste strange.","Unless he follows the recipe, the cake will taste strange."],
+["you / touch the wet paint / you / stain your clothes","If you touch the wet paint, you will stain your clothes.","If you don't touch the wet paint, you will not stain your clothes.","Unless you touch the wet paint, you will not stain your clothes."],
+["they / not lock the gate / the dog / escape","If they don't lock the gate, the dog will escape.","If they lock the gate, the dog will not escape.","Unless they lock the gate, the dog will escape."],
+["I / exercise before bed / I / sleep badly","If I exercise before bed, I will sleep badly.","If I don't exercise before bed, I will not sleep badly.","Unless I exercise before bed, I will not sleep badly."],
+["we / not back up the data / we / lose everything","If we don't back up the data, we will lose everything.","If we back up the data, we will not lose everything.","Unless we back up the data, we will lose everything."],
+["she / miss the deadline / her grade / drop","If she misses the deadline, her grade will drop.","If she doesn't miss the deadline, her grade will not drop.","Unless she misses the deadline, her grade will not drop."],
+["he / not set an alarm / he / be late for work","If he doesn't set an alarm, he will be late for work.","If he sets an alarm, he will not be late for work.","Unless he sets an alarm, he will be late for work."],
+["you / recycle properly / you / reduce waste","If you recycle properly, you will reduce waste.","If you don't recycle properly, you will not reduce waste.","Unless you recycle properly, you will not reduce waste."]
+];
+
+const secondCondData = [
+["I don't have a bicycle, so I can't cycle to work.","If I had a bicycle, I could cycle to work."],
+["She doesn't have a university degree, so she can't apply for this role.","If she had a university degree, she could apply for this role."],
+["We don't have a projector, so we can't show the slides.","If we had a projector, we could show the slides."],
+["He isn't very organized, so he often misses deadlines.","If he were more organized, he wouldn't often miss deadlines."],
+["They don't have a spare key, so they can't let themselves in.","If they had a spare key, they could let themselves in."],
+["I'm not very outgoing, so I find networking events difficult.","If I were more outgoing, I wouldn't find networking events difficult."],
+["She doesn't have a car, so she can't drive us to the airport.","If she had a car, she could drive us to the airport."],
+["We aren't members of the club, so we can't use the courts.","If we were members of the club, we could use the courts."],
+["He doesn't speak Japanese, so he can't read the manual.","If he spoke Japanese, he could read the manual."],
+["They don't have a washing machine, so they go to the laundromat.","If they had a washing machine, they wouldn't go to the laundromat."],
+["I'm not very tech-savvy, so I don't fix my own computer.","If I were more tech-savvy, I would fix my own computer."],
+["She doesn't have enough vacation days, so she can't take a long trip.","If she had enough vacation days, she could take a long trip."],
+["We don't have a fireplace, so we can't stay warm during outages.","If we had a fireplace, we could stay warm during outages."],
+["He isn't calm under pressure, so he struggles in interviews.","If he were calmer under pressure, he wouldn't struggle in interviews."],
+["They don't have an extra room, so they can't take in guests.","If they had an extra room, they could take in guests."],
+["I don't have a subscription, so I can't watch this show.","If I had a subscription, I could watch this show."],
+["She isn't available on weekends, so she can't volunteer at the shelter.","If she were available on weekends, she could volunteer at the shelter."],
+["We don't have enough staff, so we can't open on holidays.","If we had enough staff, we could open on holidays."],
+["He doesn't own a suit, so he can't attend the formal event.","If he owned a suit, he could attend the formal event."],
+["They aren't close to the station, so they usually drive to the city.","If they were close to the station, they wouldn't usually drive to the city."],
+["I don't have a mentor, so I can't get professional advice easily.","If I had a mentor, I could get professional advice easily."],
+["She doesn't have a lawyer, so she can't review the contract herself.","If she had a lawyer, she could review the contract herself."],
+["We don't have a generator, so we can't keep the lights on during a blackout.","If we had a generator, we could keep the lights on during a blackout."],
+["He isn't very detail-oriented, so he makes a lot of mistakes.","If he were more detail-oriented, he wouldn't make a lot of mistakes."],
+["They don't have a reliable car, so they can't visit relatives often.","If they had a reliable car, they could visit relatives often."]
+];
+
+const passiveData = [
+["the bakery / deliver / bread / every morning","Bread is delivered by the bakery every morning.","Bread is delivered every morning."],
+["they / repaint / the office / last week","The office was repainted last week."],
+["where / this wine / bottle?","Where is this wine bottled?"],
+["Picasso / paint / Guernica","Guernica was painted by Picasso.","Guernica was painted."],
+["students / recycle / paper / every Friday","Paper is recycled by students every Friday.","Paper is recycled every Friday."],
+["the airline / not refund / cancelled tickets","Cancelled tickets are not refunded."],
+["how many books / borrow / last month?","How many books were borrowed last month?"],
+["a team of developers / build / this platform","This platform was built by a team of developers.","This platform was built."],
+["bees / pollinate / these flowers","These flowers are pollinated by bees.","These flowers are pollinated."],
+["staff / not restock / the shelves / on holidays","The shelves are not restocked on holidays."],
+["the airline / delay / the flight / yesterday","The flight was delayed yesterday."],
+["no one / monitor / this camera / at night","This camera is not monitored at night."],
+["the council / approve / the proposal / last week","The proposal was approved last week."],
+["archaeologists / uncover / an ancient tomb / last year","An ancient tomb was uncovered last year."],
+["where / these instruments / tune?","Where are these instruments tuned?"],
+["the accountant / review / the invoices / every month","The invoices are reviewed by the accountant every month.","The invoices are reviewed every month."],
+["they / not renew / the contract / this year","The contract was not renewed this year."],
+["farmers / harvest / wheat / in summer","Wheat is harvested in summer."],
+["when / the treaty / sign?","When was the treaty signed?"],
+["the studio / release / the album / last month","The album was released last month."],
+["technicians / install / the new system / yesterday","The new system was installed yesterday."],
+["they / not update / the website / last month","The website was not updated last month."],
+["how / this instrument / play?","How is this instrument played?"],
+["the inspector / check / the building / before opening","The building is checked by the inspector before opening.","The building is checked before opening."],
+["robbers / rob / the store / last night","The store was robbed last night."]
+];
+
+// ============ BUILD UNIFORM QUESTION LISTS ============
+const modalsQuestions = modalsData.slice(0,25).map(item=>{
+  const [before, after, sg, code] = item;
+  const accepted = modalAccepted(sg, code);
+  return {before: before+' ', after: ' '+after, accepted};
+});
+const pronounsQuestions = pronounsData.slice(0,25).map(item=>{
+  const [text, prefix, type] = item;
+  const parts = text.split('___');
+  const accepted = pronounAccepted(prefix, type);
+  return {before: parts[0], after: parts[1]||'', accepted};
+});
+const adjectivesQuestions = adjectivesData.slice(0,25).map(item=>{
+  const [text, ed, ing, correct] = item;
+  const parts = text.split('___');
+  return {before: parts[0], after: parts[1]||'', accepted:[correct===0?ed:ing]};
+});
+// Builds the "result-clause first" version of an "If X, Y." or "Unless X, Y." sentence, e.g.
+// "If she studies hard, she will pass the exam." -> "She will pass the exam if she studies hard."
+function reorderIfSentence(s){
+  const m = s.match(/^(If|Unless)\s+(.+?),\s*(.+?)\.?$/i);
+  if(!m) return null;
+  const lead = m[1].toLowerCase();
+  const cond = m[2].trim();
+  const res = m[3].trim().replace(/\.$/,'');
+  const resCap = res.charAt(0).toUpperCase()+res.slice(1);
+  const condLow = cond.charAt(0).toLowerCase()+cond.slice(1);
+  return `${resCap} ${lead} ${condLow}.`;
+}
+// Builds a "was/wasn't" alternative for a singular-subject "were/weren't" hypothetical,
+// e.g. "If he were taller..." -> "If he was taller..." (common, accepted informal usage).
+// Only touches I/he/she/it (never we/you/they, where "were" is the only correct form).
+function wereToWasVariant(s){
+  if(/\b(I|he|she|it)\s+weren't\b/i.test(s)){
+    return s.replace(/\b(I|he|she|it)\s+weren't\b/gi, m=>m.replace(/weren't/i,"wasn't"));
+  }
+  if(/\b(I|he|she|it)\s+were\b/i.test(s)){
+    return s.replace(/\b(I|he|she|it)\s+were\b/gi, m=>m.replace(/\bwere\b/i,"was"));
+  }
+  return null;
+}
+function withReorderedVariants(acceptedList, opts){
+  opts = opts || {};
+  let list = acceptedList.slice();
+  if(opts.wereToWas){
+    acceptedList.forEach(a=>{
+      const w = wereToWasVariant(a);
+      if(w && !list.includes(w)) list.push(w);
+    });
+  }
+  const out = list.slice();
+  list.forEach(a=>{
+    const r = reorderIfSentence(a);
+    if(r && !out.includes(r)) out.push(r);
+  });
+  return out;
+}
+const firstCondQuestions = firstCondData.slice(0,25).map(item=>{
+  const [prompt, ...accepted] = item;
+  return {prompt, accepted: withReorderedVariants(accepted)};
+});
+const secondCondQuestions = secondCondData.slice(0,25).map(item=>{
+  const [prompt, ...accepted] = item;
+  return {prompt, accepted: withReorderedVariants(accepted, {wereToWas:true})};
+});
+const passiveQuestions = passiveData.slice(0,25).map(item=>{
+  const [prompt, ...accepted] = item;
+  return {prompt, accepted};
+});
+
+const allSets = {
+  modals: modalsQuestions, pronouns: pronounsQuestions, adjectives: adjectivesQuestions,
+  firstcond: firstCondQuestions, secondcond: secondCondQuestions, passive: passiveQuestions
+};
+const sectionLabels = {
+  modals:"Modals of Obligation", pronouns:"Indefinite Pronouns", adjectives:"-ed / -ing Adjectives",
+  firstcond:"1st Conditional", secondcond:"2nd Conditional", passive:"Passive Voice"
+};
+const SECTION_TYPE = {modals:'blank', pronouns:'blank', adjectives:'blank', firstcond:'transform', secondcond:'transform', passive:'transform'};
+const SECTION_NAMES = ['modals','pronouns','adjectives','firstcond','secondcond','passive'];
+
+let studentName = '';
+let lastSendResult = null; // null = not yet tried, true = ok, false = failed
+
+const quizState = {};
+SECTION_NAMES.forEach(s=>{
+  const n = allSets[s].length;
+  quizState[s] = {
+    idx:0, mistakes:0, done:false,
+    firstTryCorrect: new Array(n).fill(null),
+    firstWrongAnswer: new Array(n).fill(null),
+    attempted: new Array(n).fill(false)
+  };
+});
+
+// ============ PROGRESS SAVE / RESTORE ============
+function progressKey(name){ return 'gw_progress_v2_' + slugifyName(name); }
+function saveProgress(){
+  if(!studentName) return;
+  try{ localStorage.setItem(progressKey(studentName), JSON.stringify({quizState, savedAt: Date.now()})); }catch(e){}
+}
+function loadProgress(name){
+  try{
+    const raw = localStorage.getItem(progressKey(name));
+    if(!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.quizState ? parsed.quizState : null;
+  }catch(e){ return null; }
+}
+
+// ============ NAME GATE ============
+try{
+  const saved = localStorage.getItem('gw_student_name_v2');
+  if(saved){
+    document.getElementById('student-name-input').value = saved;
+    if(loadProgress(saved)) document.getElementById('resume-note').style.display = 'block';
+  }
+}catch(e){}
+document.getElementById('student-name-input').addEventListener('input', e=>{
+  const note = document.getElementById('resume-note');
+  const name = e.target.value.trim();
+  note.style.display = (name && loadProgress(name)) ? 'block' : 'none';
+});
+
+function startQuiz(){
+  const input = document.getElementById('student-name-input');
+  const name = input.value.trim();
+  if(!name){ input.style.borderColor = 'var(--incorrect)'; input.focus(); return; }
+  studentName = name;
+  try{ localStorage.setItem('gw_student_name_v2', name); }catch(e){}
+  const restored = loadProgress(name);
+  if(restored){
+    SECTION_NAMES.forEach(section=>{ if(restored[section]) Object.assign(quizState[section], restored[section]); });
+  }
+  document.getElementById('name-gate').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('header-sub').textContent = 'Practicing as ' + studentName;
+  applyRestoredUI();
+}
+document.getElementById('student-name-input').addEventListener('keydown', e=>{
+  if(e.key==='Enter'){ e.preventDefault(); startQuiz(); }
+});
+
+function applyRestoredUI(){
+  SECTION_NAMES.forEach(section=>{
+    const st = quizState[section];
+    const questions = allSets[section];
+    for(let i=0;i<questions.length;i++){
+      const card = document.getElementById(section+'-card-'+i);
+      if(!card) continue;
+      const isLast = i === questions.length-1;
+      if(st.done){
+        if(isLast){
+          card.classList.remove('hidden');
+          card.classList.add('correct');
+          const input = document.getElementById(section+'-input-'+i);
+          const checkBtn = document.getElementById(section+'-check-'+i);
+          const fb = document.getElementById(section+'-fb-'+i);
+          if(input) input.disabled = true;
+          if(checkBtn) checkBtn.style.display = 'none';
+          if(fb){ fb.textContent = 'Correct!'; fb.className = 'feedback ok'; }
+        } else { card.classList.add('hidden'); }
+      } else if(i === st.idx){ card.classList.remove('hidden'); }
+      else { card.classList.add('hidden'); }
+    }
+    updateProgress(section);
+    if(st.done) markTabDone(section);
+  });
+  renderReport();
+}
+
+// ============ RENDER QUIZ ============
+function renderSet(containerId, questions, idPrefix){
+  const container = document.getElementById(containerId);
+  questions.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card' + (i===0 ? '' : ' hidden');
+    card.id = idPrefix+'-card-'+i;
+    card.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${questions.length}</div>
+      <div class="q-text">${q.before}<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" class="blank-input" id="${idPrefix}-input-${i}" onkeydown="if(event.key==='Enter'){event.preventDefault();checkOne('${idPrefix}',${i});}">${q.after}</div>
+      <button class="mini-check-btn" id="${idPrefix}-check-${i}" onclick="checkOne('${idPrefix}',${i})">Check</button>
+      <div class="feedback" id="${idPrefix}-fb-${i}"></div>
+      <button class="next-btn" id="${idPrefix}-next-${i}" style="display:none" onclick="nextQuestion('${idPrefix}',${i})">Next Question →</button>
+    `;
+    container.appendChild(card);
+  });
+  updateProgress(idPrefix);
+}
+function renderTransformSet(containerId, questions, idPrefix){
+  const container = document.getElementById(containerId);
+  questions.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card' + (i===0 ? '' : ' hidden');
+    card.id = idPrefix+'-card-'+i;
+    card.innerHTML = `
+      <div class="q-num">Question ${i+1} of ${questions.length}</div>
+      <div class="prompt-text">${escapeHtml(q.prompt)}</div>
+      <input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" class="blank-input-wide" id="${idPrefix}-input-${i}" placeholder="Write the full sentence here..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkOne('${idPrefix}',${i});}">
+      <button class="mini-check-btn" id="${idPrefix}-check-${i}" onclick="checkOne('${idPrefix}',${i})">Check</button>
+      <div class="feedback" id="${idPrefix}-fb-${i}"></div>
+      <button class="next-btn" id="${idPrefix}-next-${i}" style="display:none" onclick="nextQuestion('${idPrefix}',${i})">Next Question →</button>
+    `;
+    container.appendChild(card);
+  });
+  updateProgress(idPrefix);
+}
+renderSet('list-modals', modalsQuestions, 'modals');
+renderSet('list-pronouns', pronounsQuestions, 'pronouns');
+renderSet('list-adjectives', adjectivesQuestions, 'adjectives');
+renderTransformSet('list-firstcond', firstCondQuestions, 'firstcond');
+renderTransformSet('list-secondcond', secondCondQuestions, 'secondcond');
+renderTransformSet('list-passive', passiveQuestions, 'passive');
+
+function updateProgress(section){
+  const questions = allSets[section];
+  const st = quizState[section];
+  const display = document.getElementById('score-'+section);
+  if(st.idx >= questions.length){
+    const firstTryScore = st.firstTryCorrect.filter(x=>x===true).length;
+    display.textContent = `All ${questions.length} questions completed! First-try score: ${firstTryScore}/${questions.length}`;
+  } else {
+    display.textContent = `Question ${st.idx+1} of ${questions.length}  ·  Mistakes so far: ${st.mistakes}`;
+  }
+}
+
+function checkOne(section, i){
+  const questions = allSets[section];
+  const q = questions[i];
+  const st = quizState[section];
+  const input = document.getElementById(section+'-input-'+i);
+  const card = document.getElementById(section+'-card-'+i);
+  const fb = document.getElementById(section+'-fb-'+i);
+  const raw = input.value;
+  if(raw.trim()===''){ fb.textContent = 'Type an answer first.'; fb.className = 'feedback no'; return; }
+  const val = normalize(raw);
+  const acceptedNorm = q.accepted.map(normalize);
+  const isCorrect = acceptedNorm.includes(val);
+
+  if(!st.attempted[i]){
+    st.attempted[i] = true;
+    st.firstTryCorrect[i] = isCorrect;
+    if(!isCorrect) st.firstWrongAnswer[i] = raw.trim();
+  }
+
+  if(isCorrect){
+    card.classList.remove('incorrect');
+    card.classList.add('correct');
+    fb.textContent = 'Correct!';
+    fb.className = 'feedback ok';
+    input.disabled = true;
+    document.getElementById(section+'-check-'+i).style.display = 'none';
+    if(i === questions.length - 1){
+      st.idx = questions.length;
+      st.done = true;
+      updateProgress(section);
+      markTabDone(section);
+      renderReport();
+      sendResultsAuto(); // fire-and-forget: push current state to the teacher
+    } else {
+      document.getElementById(section+'-next-'+i).style.display = 'block';
+    }
+  } else {
+    card.classList.remove('correct');
+    card.classList.add('incorrect');
+    fb.textContent = 'Not quite - try again.';
+    fb.className = 'feedback no';
+    st.mistakes++;
+    updateProgress(section);
+  }
+  saveProgress();
+}
+
+function nextQuestion(section, i){
+  document.getElementById(section+'-card-'+i).classList.add('hidden');
+  const nextCard = document.getElementById(section+'-card-'+(i+1));
+  nextCard.classList.remove('hidden');
+  quizState[section].idx = i+1;
+  updateProgress(section);
+  nextCard.scrollIntoView({behavior:'smooth', block:'start'});
+  saveProgress();
+}
+
+function markTabDone(section){
+  const btn = document.querySelector(`.tab-btn[data-tab="${section}"]`);
+  if(btn && !btn.querySelector('.dot')){
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    btn.appendChild(dot);
+  }
+}
+
+function unmarkTabDone(section){
+  const dot = document.querySelector(`.tab-btn[data-tab="${section}"] .dot`);
+  if(dot) dot.remove();
+}
+
+function resetSection(section, switchTab){
+  const questions = allSets[section];
+  const n = questions.length;
+  quizState[section] = {
+    idx:0, mistakes:0, done:false,
+    firstTryCorrect: new Array(n).fill(null),
+    firstWrongAnswer: new Array(n).fill(null),
+    attempted: new Array(n).fill(false)
+  };
+  for(let i=0;i<n;i++){
+    const card = document.getElementById(section+'-card-'+i);
+    const input = document.getElementById(section+'-input-'+i);
+    const checkBtn = document.getElementById(section+'-check-'+i);
+    const nextBtn = document.getElementById(section+'-next-'+i);
+    const fb = document.getElementById(section+'-fb-'+i);
+    card.classList.remove('correct','incorrect');
+    card.classList.toggle('hidden', i!==0);
+    input.value = '';
+    input.disabled = false;
+    checkBtn.style.display = '';
+    nextBtn.style.display = 'none';
+    fb.textContent = '';
+    fb.className = 'feedback';
+  }
+  unmarkTabDone(section);
+  updateProgress(section);
+  saveProgress();
+  renderReport();
+  if(switchTab !== false){
+    document.querySelector(`.tab-btn[data-tab="${section}"]`).click();
+  }
+}
+
+function resetAll(){
+  if(!confirm('Reset all progress for ' + studentName + ' and start all three exercises over? This cannot be undone.')) return;
+  SECTION_NAMES.forEach(s=>resetSection(s, false));
+  lastSendResult = null;
+  document.querySelector('.tab-btn[data-tab="modals"]').click();
+}
+
+// ============ RESULT IMAGE ============
+function roundRectPath(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function buildResultImage(sectionResults, totalCorrect, totalQ, overallPct){
+  const canvas = document.createElement('canvas');
+  const W = 640, H = 220 + sectionResults.length*46;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,'#1c2c5b'); grad.addColorStop(1,'#6cabdd');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#ffffff';
+  roundRectPath(ctx,24,24,W-48,H-48,18); ctx.fill();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#1c2c5b';
+  ctx.font = 'bold 26px -apple-system, Arial, sans-serif';
+  ctx.fillText('English Grammar Workout - Set 2', W/2, 70);
+  ctx.font = '14px -apple-system, Arial, sans-serif';
+  ctx.fillStyle = '#4a8fc7';
+  ctx.fillText('Results', W/2, 92);
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 18px -apple-system, Arial, sans-serif';
+  ctx.fillStyle = '#1c2c5b';
+  ctx.fillText('Student: ' + studentName, 56, 134);
+  ctx.font = '13px -apple-system, Arial, sans-serif';
+  ctx.fillStyle = '#2a3d7a';
+  ctx.fillText('Date: ' + new Date().toLocaleString(), 56, 155);
+  let y = 196;
+  sectionResults.forEach(r=>{
+    ctx.font = 'bold 15px -apple-system, Arial, sans-serif';
+    ctx.fillStyle = '#1c2c5b';
+    ctx.textAlign = 'left';
+    ctx.fillText(r.label, 56, y);
+    ctx.font = '15px -apple-system, Arial, sans-serif';
+    ctx.fillStyle = r.done ? '#2e7d32' : '#999999';
+    ctx.textAlign = 'right';
+    ctx.fillText(r.done ? `${r.score}/${r.total} (${r.pct}%)` : 'Not finished', W-56, y);
+    y += 46;
+  });
+  ctx.strokeStyle = '#bcd9f0'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(56, y-14); ctx.lineTo(W-56, y-14); ctx.stroke();
+  ctx.font = 'bold 20px -apple-system, Arial, sans-serif';
+  ctx.fillStyle = '#1c2c5b'; ctx.textAlign = 'left';
+  ctx.fillText('Overall', 56, y+20);
+  ctx.textAlign = 'right';
+  ctx.fillText(`${totalCorrect}/${totalQ} (${overallPct}%)`, W-56, y+20);
+  return canvas.toDataURL('image/png');
+}
+
+function computeSummary(){
+  let totalQ=0, totalCorrect=0, anyDone=false;
+  const sectionResults = SECTION_NAMES.map(section=>{
+    const st = quizState[section];
+    const n = allSets[section].length;
+    const score = st.firstTryCorrect.filter(x=>x===true).length;
+    const pct = Math.round((score/n)*100);
+    if(st.done){ anyDone = true; totalQ += n; totalCorrect += score; }
+    return {label: sectionLabels[section], done: st.done, score, total: n, pct};
+  });
+  const overallPct = totalQ ? Math.round((totalCorrect/totalQ)*100) : 0;
+  return {sectionResults, totalQ, totalCorrect, overallPct, anyDone};
+}
+
+// ============ AUTOMATIC TELEGRAM DELIVERY ============
+async function sendResultsAuto(){
+  if(!studentName) return;
+  const summary = computeSummary();
+  if(!summary.anyDone) return;
+  lastSendResult = 'pending';
+  renderReport();
+  try{
+    const imgData = buildResultImage(summary.sectionResults, summary.totalCorrect, summary.totalQ, summary.overallPct);
+    const blob = await (await fetch(imgData)).blob();
+    const captionLines = [`English Grammar Workout (Set 2) — ${studentName}`];
+    summary.sectionResults.forEach(r=>{
+      captionLines.push(r.done ? `${r.label}: ${r.score}/${r.total} (${r.pct}%)` : `${r.label}: not finished`);
+    });
+    captionLines.push(`Overall: ${summary.totalCorrect}/${summary.totalQ} (${summary.overallPct}%)`);
+    const fd = new FormData();
+    fd.append('chat_id', CHAT_ID);
+    fd.append('caption', captionLines.join('\n'));
+    fd.append('photo', blob, slugifyName(studentName)+'_results.png');
+    const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {method:'POST', body:fd});
+    const json = await resp.json();
+    lastSendResult = !!json.ok;
+  }catch(e){
+    lastSendResult = false;
+  }
+  renderReport();
+}
+
+// ============ REPORT ============
+function renderReport(){
+  const body = document.getElementById('report-body');
+  let html = '';
+  let rawLines = [];
+  rawLines.push('English Grammar Workout - Set 2 - Results');
+  rawLines.push('Student: ' + studentName);
+  rawLines.push('Date: ' + new Date().toLocaleDateString());
+  rawLines.push('');
+
+  const summary = computeSummary();
+
+  SECTION_NAMES.forEach(section=>{
+    const st = quizState[section];
+    const questions = allSets[section];
+    const label = sectionLabels[section];
+    html += `<div class="report-card"><h3>${escapeHtml(label)}</h3>`;
+    if(!st.done){
+      const attemptedCount = st.attempted.filter(Boolean).length;
+      html += attemptedCount===0
+        ? `<div class="not-started">Not started yet.</div>`
+        : `<div class="not-started">In progress — question ${st.idx+1} of ${questions.length}.</div>`;
+    } else {
+      const firstTryScore = st.firstTryCorrect.filter(x=>x===true).length;
+      const pct = Math.round((firstTryScore/questions.length)*100);
+      html += `<span class="report-score">${firstTryScore}/${questions.length}</span><span class="report-pct">(${pct}% correct on first try, ${st.mistakes} total mistakes)</span>`;
+      rawLines.push(`${label}: ${firstTryScore}/${questions.length} (${pct}%), ${st.mistakes} total mistakes`);
+      const misses = [];
+      st.firstTryCorrect.forEach((ok,i)=>{
+        if(ok===false){
+          const q = questions[i];
+          const qText = q.prompt ? q.prompt : (q.before+'_____'+q.after).trim();
+          misses.push({i, qText, given: st.firstWrongAnswer[i], correct: q.accepted[0]});
+        }
+      });
+      if(misses.length){
+        html += '<div style="margin-top:10px;">';
+        misses.forEach(m=>{
+          html += `<div class="miss-row"><b>Q${m.i+1}:</b> ${escapeHtml(m.qText)}<br>Your answer: <b>${escapeHtml(m.given)}</b> &nbsp;|&nbsp; Correct: <b>${escapeHtml(m.correct)}</b></div>`;
+          rawLines.push(`  Q${m.i+1}: ${m.qText} | your answer: ${m.given} | correct: ${m.correct}`);
+        });
+        html += '</div>';
+      } else {
+        html += `<div style="margin-top:8px;color:var(--correct);font-weight:700;">Perfect score — no mistakes!</div>`;
+        rawLines.push('  Perfect score - no mistakes!');
+      }
+      html += `<button class="copy-btn" style="margin-top:12px;" onclick="resetSection('${section}')">↻ Practice This Section Again</button>`;
+    }
+    html += `</div>`;
+    rawLines.push('');
+  });
+
+  if(summary.anyDone){
+    rawLines.splice(4,0, `Overall (completed sections): ${summary.totalCorrect}/${summary.totalQ} (${summary.overallPct}%)`, '');
+    let statusHtml;
+    if(lastSendResult === true){
+      statusHtml = `<div class="send-status ok">✓ Sent automatically to your teacher</div>`;
+    } else if(lastSendResult === 'pending'){
+      statusHtml = `<div class="send-status pending">Sending to your teacher…</div>`;
+    } else if(lastSendResult === false){
+      statusHtml = `<div class="send-status fail">⚠ Automatic send failed — check your internet connection, then retry.</div>
+        <button class="copy-btn" onclick="sendResultsAuto()">Retry Sending</button>`;
+    } else {
+      statusHtml = '';
+    }
+    html = `<div class="report-card" style="background:var(--navy);color:var(--white);">
+      <h3 style="color:var(--white);">Overall (completed sections)</h3>
+      <span class="report-score" style="color:var(--white);">${summary.totalCorrect}/${summary.totalQ}</span>
+      <span class="report-pct" style="color:#cfe3f5;">(${summary.overallPct}%)</span>
+      <div style="margin-top:12px;">${statusHtml}</div>
+      <button class="copy-btn" style="margin-top:10px;background:var(--sky);color:var(--navy);" onclick="resetAll()">↻ Start Completely Over (All 3 Exercises)</button>
+    </div>` + html;
+  } else {
+    html += `<div class="report-card"><div class="not-started">Finish at least one exercise to see your report here.</div></div>`;
+  }
+
+  body.innerHTML = html;
+}
+
+renderReport();
+
+// ============ TABS ============
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab === 'report') renderReport();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
