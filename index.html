@@ -398,31 +398,31 @@ const adjectivesData = [
 
 // [prompt, accepted answer(s)]
 const firstCondData = [
-["you / not wear a coat / you / catch a cold","If you don't wear a coat, you will catch a cold."],
-["she / study hard / she / pass the exam","If she studies hard, she will pass the exam."],
-["it / rain / we / stay inside","If it rains, we will stay inside."],
-["he / not hurry / he / miss the train","If he doesn't hurry, he will miss the train."],
-["they / arrive late / the manager / be angry","If they arrive late, the manager will be angry."],
-["I / finish my work early / I / go to the gym","If I finish my work early, I will go to the gym."],
-["you / touch the stove / you / burn your hand","If you touch the stove, you will burn your hand."],
-["we / not leave now / we / be late","If we don't leave now, we will be late."],
-["she / not eat breakfast / she / feel hungry later","If she doesn't eat breakfast, she will feel hungry later."],
-["he / save enough money / he / buy a new car","If he saves enough money, he will buy a new car."],
-["it / get colder / the lake / freeze","If it gets colder, the lake will freeze."],
-["you / not call her / she / worry","If you don't call her, she will worry."],
-["they / practice every day / they / improve quickly","If they practice every day, they will improve quickly."],
-["I / not sleep enough / I / feel tired tomorrow","If I don't sleep enough, I will feel tired tomorrow."],
-["she / forget her umbrella / she / get wet","If she forgets her umbrella, she will get wet."],
-["we / book the tickets today / we / get a discount","If we book the tickets today, we will get a discount."],
-["he / not follow the instructions / the machine / break","If he doesn't follow the instructions, the machine will break."],
-["you / recycle more / you / help the environment","If you recycle more, you will help the environment."],
-["it / snow tonight / the schools / close tomorrow","If it snows tonight, the schools will close tomorrow."],
-["they / not pay the bill / the electricity / be cut off","If they don't pay the bill, the electricity will be cut off."],
-["I / exercise regularly / I / stay healthy","If I exercise regularly, I will stay healthy."],
-["she / drink coffee late / she / not sleep well","If she drinks coffee late, she will not sleep well."],
-["we / miss the bus / we / have to walk","If we miss the bus, we will have to walk."],
-["he / apologize / she / forgive him","If he apologizes, she will forgive him."],
-["you / not back up your files / you / lose your data","If you don't back up your files, you will lose your data."],
+["you / not wear a coat / you / catch a cold","If you don't wear a coat, you will catch a cold.","If you wear a coat, you will not catch a cold."],
+["she / study hard / she / pass the exam","If she studies hard, she will pass the exam.","If she doesn't study hard, she will not pass the exam."],
+["it / rain / we / stay inside","If it rains, we will stay inside.","If it doesn't rain, we will not stay inside."],
+["he / not hurry / he / miss the train","If he doesn't hurry, he will miss the train.","If he hurries, he will not miss the train."],
+["they / arrive late / the manager / be angry","If they arrive late, the manager will be angry.","If they don't arrive late, the manager will not be angry."],
+["I / finish my work early / I / go to the gym","If I finish my work early, I will go to the gym.","If I don't finish my work early, I will not go to the gym."],
+["you / touch the stove / you / burn your hand","If you touch the stove, you will burn your hand.","If you don't touch the stove, you will not burn your hand."],
+["we / not leave now / we / be late","If we don't leave now, we will be late.","If we leave now, we will not be late."],
+["she / not eat breakfast / she / feel hungry later","If she doesn't eat breakfast, she will feel hungry later.","If she eats breakfast, she will not feel hungry later."],
+["he / save enough money / he / buy a new car","If he saves enough money, he will buy a new car.","If he doesn't save enough money, he will not buy a new car."],
+["it / get colder / the lake / freeze","If it gets colder, the lake will freeze.","If it doesn't get colder, the lake will not freeze."],
+["you / not call her / she / worry","If you don't call her, she will worry.","If you call her, she will not worry."],
+["they / practice every day / they / improve quickly","If they practice every day, they will improve quickly.","If they don't practice every day, they will not improve quickly."],
+["I / not sleep enough / I / feel tired tomorrow","If I don't sleep enough, I will feel tired tomorrow.","If I sleep enough, I will not feel tired tomorrow."],
+["she / forget her umbrella / she / get wet","If she forgets her umbrella, she will get wet.","If she doesn't forget her umbrella, she will not get wet."],
+["we / book the tickets today / we / get a discount","If we book the tickets today, we will get a discount.","If we don't book the tickets today, we will not get a discount."],
+["he / not follow the instructions / the machine / break","If he doesn't follow the instructions, the machine will break.","If he follows the instructions, the machine will not break."],
+["you / recycle more / you / help the environment","If you recycle more, you will help the environment.","If you don't recycle more, you will not help the environment."],
+["it / snow tonight / the schools / close tomorrow","If it snows tonight, the schools will close tomorrow.","If it doesn't snow tonight, the schools will not close tomorrow."],
+["they / not pay the bill / the electricity / be cut off","If they don't pay the bill, the electricity will be cut off.","If they pay the bill, the electricity will not be cut off."],
+["I / exercise regularly / I / stay healthy","If I exercise regularly, I will stay healthy.","If I don't exercise regularly, I will not stay healthy."],
+["she / drink coffee late / she / not sleep well","If she drinks coffee late, she will not sleep well.","If she doesn't drink coffee late, she will sleep well."],
+["we / miss the bus / we / have to walk","If we miss the bus, we will have to walk.","If we don't miss the bus, we will not have to walk."],
+["he / apologize / she / forgive him","If he apologizes, she will forgive him.","If he doesn't apologize, she will not forgive him."],
+["you / not back up your files / you / lose your data","If you don't back up your files, you will lose your data.","If you back up your files, you will not lose your data."],
 ["they / win the match / they / celebrate all night","If they win the match, they will celebrate all night."],
 ["it / stay sunny / we / have a picnic","If it stays sunny, we will have a picnic."],
 ["I / not water these plants / they / die","If I don't water these plants, they will die."],
@@ -504,14 +504,14 @@ const secondCondData = [
 ];
 
 const passiveData = [
-["millions of people / speak / English / around the world","English is spoken by millions of people around the world."],
+["millions of people / speak / English / around the world","English is spoken by millions of people around the world.","English is spoken around the world."],
 ["workers / build / this bridge / in 1998","This bridge was built in 1998."],
 ["where / this cheese / produce?","Where is this cheese produced?"],
-["Shakespeare / write / Hamlet","Hamlet was written by Shakespeare."],
-["volunteers / clean / the beach / every weekend","The beach is cleaned by volunteers every weekend."],
+["Shakespeare / write / Hamlet","Hamlet was written by Shakespeare.","Hamlet was written."],
+["volunteers / clean / the beach / every weekend","The beach is cleaned by volunteers every weekend.","The beach is cleaned every weekend."],
 ["the company / not deliver / orders / on Sundays","Orders are not delivered on Sundays."],
 ["how many copies / sell / last year?","How many copies were sold last year?"],
-["engineers / design / this app","This app was designed by engineers."],
+["engineers / design / this app","This app was designed by engineers.","This app was designed."],
 ["farmers / grow / coffee / in Colombia","Coffee is grown in Colombia."],
 ["staff / not open / the museum / on Mondays","The museum is not opened on Mondays."],
 ["they / cancel / the flight / yesterday","The flight was cancelled yesterday."],
@@ -519,7 +519,7 @@ const passiveData = [
 ["the government / introduce / a new law / last year","A new law was introduced last year."],
 ["scientists / discover / a new species / recently","A new species was discovered recently."],
 ["where / these shoes / make?","Where are these shoes made?"],
-["the teacher / mark / the exams / yesterday","The exams were marked by the teacher yesterday."],
+["the teacher / mark / the exams / yesterday","The exams were marked by the teacher yesterday.","The exams were marked yesterday."],
 ["they / not invite / us / to the party","We were not invited to the party."],
 ["people / recycle / plastic / in this city","Plastic is recycled in this city."],
 ["when / this castle / build?","When was this castle built?"],
@@ -527,7 +527,7 @@ const passiveData = [
 ["mechanics / repair / the car / yesterday","The car was repaired yesterday."],
 ["they / not clean / the office / last night","The office was not cleaned last night."],
 ["how / this bread / make?","How is this bread made?"],
-["the editor / check / the article / before publishing","The article is checked by the editor before publishing."],
+["the editor / check / the article / before publishing","The article is checked by the editor before publishing.","The article is checked before publishing."],
 ["thieves / steal / her bag / last week","Her bag was stolen last week."],
 ["the committee / postpone / the meeting / until Friday","The meeting was postponed until Friday."],
 ["nobody / inform / the staff / about the change","The staff were not informed about the change."],
@@ -573,13 +573,32 @@ const adjectivesQuestions = adjectivesData.slice(0,25).map(item=>{
   const parts = text.split('___');
   return {before: parts[0], after: parts[1]||'', accepted:[correct===0?ed:ing]};
 });
+// Builds the "result-clause first" version of an "If X, Y." sentence, e.g.
+// "If she studies hard, she will pass the exam." -> "She will pass the exam if she studies hard."
+function reorderIfSentence(s){
+  const m = s.match(/^If\s+(.+?),\s*(.+?)\.?$/i);
+  if(!m) return null;
+  const cond = m[1].trim();
+  const res = m[2].trim().replace(/\.$/,'');
+  const resCap = res.charAt(0).toUpperCase()+res.slice(1);
+  const condLow = cond.charAt(0).toLowerCase()+cond.slice(1);
+  return `${resCap} if ${condLow}.`;
+}
+function withReorderedVariants(acceptedList){
+  const out = acceptedList.slice();
+  acceptedList.forEach(a=>{
+    const r = reorderIfSentence(a);
+    if(r && !out.includes(r)) out.push(r);
+  });
+  return out;
+}
 const firstCondQuestions = firstCondData.slice(0,25).map(item=>{
   const [prompt, ...accepted] = item;
-  return {prompt, accepted};
+  return {prompt, accepted: withReorderedVariants(accepted)};
 });
 const secondCondQuestions = secondCondData.slice(0,25).map(item=>{
   const [prompt, ...accepted] = item;
-  return {prompt, accepted};
+  return {prompt, accepted: withReorderedVariants(accepted)};
 });
 const passiveQuestions = passiveData.slice(0,25).map(item=>{
   const [prompt, ...accepted] = item;
