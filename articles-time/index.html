@@ -476,6 +476,76 @@ const SECTION_LABELS = {
 };
 const SECTION_ORDER = ['ex1','ex2','ex3','ex4','ex5','ex6'];
 
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function slugifyName(s) {
+  return s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+function buildResultImage(studentName, rows, totalScore, totalPossible) {
+  const canvas = document.createElement('canvas');
+  const W = 640, H = 230 + rows.length * 44;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#0b3d7a'); grad.addColorStop(1, '#6cabdd');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#ffffff';
+  roundRectPath(ctx, 24, 24, W - 48, H - 48, 18);
+  ctx.fill();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#0b3d7a';
+  ctx.font = 'bold 26px -apple-system, Arial, sans-serif';
+  ctx.fillText('Articles & Time Expressions', W / 2, 70);
+  ctx.font = '14px -apple-system, Arial, sans-serif';
+  ctx.fillStyle = '#4a8fc7';
+  ctx.fillText('Results', W / 2, 92);
+
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 18px -apple-system, Arial, sans-serif';
+  ctx.fillStyle = '#0b3d7a';
+  ctx.fillText('Student: ' + studentName, 56, 134);
+  ctx.font = '13px -apple-system, Arial, sans-serif';
+  ctx.fillStyle = '#2a3d7a';
+  ctx.fillText('Date: ' + new Date().toLocaleString(), 56, 155);
+
+  let y = 196;
+  rows.forEach(r => {
+    ctx.font = 'bold 15px -apple-system, Arial, sans-serif';
+    ctx.fillStyle = '#0b3d7a';
+    ctx.textAlign = 'left';
+    ctx.fillText(r.label, 56, y);
+    ctx.font = '15px -apple-system, Arial, sans-serif';
+    ctx.fillStyle = r.done ? '#2e7d32' : '#999999';
+    ctx.textAlign = 'right';
+    ctx.fillText(r.done ? `${r.score}/${r.total} (${r.pct}%)` : 'Not finished', W - 56, y);
+    y += 44;
+  });
+
+  ctx.strokeStyle = '#bcd9f0'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(56, y - 12); ctx.lineTo(W - 56, y - 12); ctx.stroke();
+
+  ctx.font = 'bold 20px -apple-system, Arial, sans-serif';
+  ctx.fillStyle = '#0b3d7a'; ctx.textAlign = 'left';
+  ctx.fillText('Overall', 56, y + 22);
+  ctx.textAlign = 'right';
+  const overallPct = totalPossible ? Math.round((totalScore / totalPossible) * 100) : 0;
+  ctx.fillText(`${totalScore}/${totalPossible} (${overallPct}%)`, W - 56, y + 22);
+
+  return canvas.toDataURL('image/png');
+}
+
 async function sendResultsToTelegram(justCompleted) {
   const nameInput = document.getElementById('studentNameInput');
   const studentName = nameInput ? nameInput.value.trim() : '';
@@ -484,31 +554,34 @@ async function sendResultsToTelegram(justCompleted) {
     if (statusEl) statusEl.textContent = '⬅️ Enter your name above so your result can be sent to your teacher.';
     return;
   }
+
   let totalScore = 0, totalPossible = 0;
-  const lines = [`📘 Articles & Time Expressions — ${studentName}`, ''];
-  SECTION_ORDER.forEach(key => {
+  const rows = SECTION_ORDER.map(key => {
     const label = SECTION_LABELS[key];
     if (scoredSections[key]) {
       const { score, total } = scoredSections[key];
-      lines.push(`${label}: ${score}/${total}`);
       totalScore += score;
       totalPossible += total;
-    } else {
-      lines.push(`${label}: not completed yet`);
+      return { label, done: true, score, total, pct: Math.round((score / total) * 100) };
     }
+    return { label, done: false, score: 0, total: 0, pct: 0 };
   });
-  lines.push('');
-  lines.push(`Total so far: ${totalScore}/${totalPossible}`);
-  if (justCompleted) lines.push(`Just finished: ${SECTION_LABELS[justCompleted]}`);
-  lines.push(`Sent: ${new Date().toLocaleString()}`);
 
   if (statusEl) statusEl.textContent = 'Sending to your teacher…';
   try {
-    const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: CHAT_ID, text: lines.join('\n') })
-    });
+    const imgData = buildResultImage(studentName, rows, totalScore, totalPossible);
+    const blob = await (await fetch(imgData)).blob();
+    const captionLines = [`Articles & Time Expressions — ${studentName}`];
+    rows.forEach(r => captionLines.push(r.done ? `${r.label}: ${r.score}/${r.total} (${r.pct}%)` : `${r.label}: not finished`));
+    captionLines.push(`Overall: ${totalScore}/${totalPossible}`);
+    if (justCompleted) captionLines.push(`Just finished: ${SECTION_LABELS[justCompleted]}`);
+
+    const fd = new FormData();
+    fd.append('chat_id', CHAT_ID);
+    fd.append('caption', captionLines.join('\n'));
+    fd.append('photo', blob, slugifyName(studentName) + '_results.png');
+
+    const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: 'POST', body: fd });
     const json = await resp.json();
     if (statusEl) {
       statusEl.textContent = json.ok
